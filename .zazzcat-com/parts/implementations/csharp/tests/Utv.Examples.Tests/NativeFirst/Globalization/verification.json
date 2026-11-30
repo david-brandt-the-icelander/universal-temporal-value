@@ -1,0 +1,64 @@
+{
+  "kind": "verification",
+  "title": "System.Globalization example verification",
+  "entities": [
+    {
+      "id": "hebrew-calendar",
+      "title": "HebrewCalendar",
+      "summary": "What System.Globalization.HebrewCalendar does with a Hebrew date.",
+      "subject": [
+        {
+          "ref": "docs#requirements/example-scenario-catalog"
+        }
+      ],
+      "criteria": [
+        "ToDateTime converts a Hebrew date to a Gregorian date"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Examples.Tests/NativeFirst/Globalization/HebrewCalendarTests.cs",
+          "symbol": "HebrewCalendarTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "docs#requirements/example-scenario-catalog",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "iso-week",
+      "title": "ISOWeek",
+      "summary": "What System.Globalization.ISOWeek says about 5 November 2026.",
+      "subject": [
+        {
+          "ref": "docs#requirements/example-scenario-catalog"
+        }
+      ],
+      "criteria": [
+        "GetWeekOfYear returns 45"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Examples.Tests/NativeFirst/Globalization/ISOWeekTests.cs",
+          "symbol": "ISOWeekTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "docs#requirements/example-scenario-catalog",
+          "relation": "verifies"
+        }
+      ]
+    }
+  ]
+}

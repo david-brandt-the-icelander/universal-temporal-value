@@ -40,7 +40,7 @@ are zazzle's and reach no step. Nothing goes in `deploy_keys`.
 ## What is not here
 
 The five implementations' own test suites (`dotnet test`, `mvn -q test`, the Python `unittest`, `npm test`,
-`cargo test`; `AGENTS.md`, "Running the tests") and the `.dev` validators (`Meta/Agents/...`) are not in CI today, so
+`cargo test`; `AGENTS.md`, "Running the tests") and the zspace checker (`Meta/Agents/Zspace/check.py`) are not in CI today, so
 they are not steps. Each would be a step of its own when wanted.
 
 ## Trying it by hand

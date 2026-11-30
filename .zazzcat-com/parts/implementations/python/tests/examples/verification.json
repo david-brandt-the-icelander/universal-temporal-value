@@ -1,0 +1,48 @@
+{
+  "kind": "verification",
+  "title": "Example fixture verification",
+  "entities": [
+    {
+      "id": "demo-zone-rules-fixture",
+      "title": "The shared demo zone rules",
+      "summary": "fixtures.demo_zone_rules loads the three demo zones from the repository's pinned rule bundle.",
+      "criteria": [
+        "fixtures.demo_zone_rules loads the three demo zones when called."
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/python/tests/examples/test_fixtures.py",
+          "symbol": "TestDemoZoneRules",
+          "command": "cd implementations/python && PYTHONPATH=src python3 -m unittest discover -s tests"
+        }
+      ],
+      "details": "fixtures.demo_zone_rules is the check source every zone example shares; it reads conformance/rules/demo-zones.json in place, never the host's tz database.",
+      "relationships": [
+        {
+          "ref": "conformance#contracts/demo-zone-rules",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/python/src/utv#feature/explicit-zone-rules",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations#requirements/shared-conformance-material",
+          "relation": "verifies"
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "implementations/python/tests/examples/fixtures.py",
+          "symbol": "demo_zone_rules"
+        },
+        {
+          "path": "implementations/python/tests/examples/test_fixtures.py",
+          "symbol": "TestDemoZoneRules"
+        }
+      ]
+    }
+  ]
+}

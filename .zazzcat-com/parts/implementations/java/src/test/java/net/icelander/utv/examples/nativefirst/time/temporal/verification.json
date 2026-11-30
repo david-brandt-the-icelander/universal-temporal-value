@@ -1,0 +1,34 @@
+{
+  "kind": "verification",
+  "title": "Native-first examples: java.time.temporal verification",
+  "entities": [
+    {
+      "id": "isofields",
+      "title": "IsoFields",
+      "summary": "IsoFields, compared with CivilDate.isoWeek.",
+      "subject": [
+        {
+          "ref": "docs#requirements/example-scenario-catalog"
+        }
+      ],
+      "criteria": [
+        "IsoFields.WEEK_OF_WEEK_BASED_YEAR reads 45 for 5 November 2026, as CivilDate.isoWeek does."
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/java/src/test/java/net/icelander/utv/examples/nativefirst/time/temporal/IsoFieldsTest.java",
+          "symbol": "IsoFieldsTest",
+          "command": "mvn -q test"
+        }
+      ],
+      "relationships": [
+        {
+          "ref": "docs#requirements/example-scenario-catalog",
+          "relation": "verifies"
+        }
+      ],
+      "evidenceStatus": "source-verified"
+    }
+  ]
+}

@@ -131,11 +131,10 @@ conformance/            Language-neutral test material shared by all implementat
 implementations/        Language libraries (one directory per language)
 tools/                  Repository tooling (structural validation, the side-by-side page)
 docs/                   Rationale, library API contracts, example tests, side by side
-AGENTS.md               How tests, examples and .dev files are written, for people and coding agents
-Actors/                 Who uses the repository and its libraries, one file per actor
+AGENTS.md               How tests, examples and the zspace are written, for people and coding agents
 Meta/                   Agent skills and knowledge catalogue, copied from human-assisted-software-development
-.dev/ (in each folder)  That folder's architecture diagrams, behavior views and knowledge files (AGENTS.md section 4);
-                          the root's holds the vision and the design history
+.zazzcat-com/          The zspace: this repository's description of itself (AGENTS.md section 4): architecture
+                          diagrams, behavior views, knowledge files and actors, one file per document under parts/
 ```
 
 Start with `spec/SPECIFICATION.md`, then `spec/DECISIONS.md` and `spec/RESULT-CONTRACT.md`. The JSON Schema checks shapes only. A value can pass it and still be semantically invalid or unresolvable.
