@@ -188,6 +188,7 @@
           ]
         }
       ],
+      "evidenceStatus": "source-verified",
       "actorRef": ".#actor/application-developer"
     },
     {
@@ -335,6 +336,7 @@
           ]
         }
       ],
+      "evidenceStatus": "source-verified",
       "actorRef": ".#actor/application-developer"
     },
     {
@@ -569,6 +571,7 @@
           ]
         }
       ],
+      "evidenceStatus": "source-verified",
       "actorRef": ".#actor/application-developer"
     },
     {
@@ -693,6 +696,7 @@
           ]
         }
       ],
+      "evidenceStatus": "source-verified",
       "actorRef": ".#actor/application-developer"
     },
     {
@@ -909,6 +913,7 @@
           ]
         }
       ],
+      "evidenceStatus": "source-verified",
       "actorRef": ".#actor/application-developer"
     },
     {
@@ -1123,12 +1128,13 @@
           ]
         }
       ],
+      "evidenceStatus": "source-verified",
       "actorRef": ".#actor/application-developer"
     },
     {
       "id": "validate-utv-json",
       "name": "Validate UTV JSON and read it into typed values",
-      "description": "A developer receives UTV JSON, checks it structurally and semantically, and reads the everyday kinds into typed values (FromJson).",
+      "description": "A developer receives UTV JSON, checks it structurally and semantically, and reads the everyday kinds into typed values (fromJson and T.fromJson).",
       "sources": [
         {
           "path": "implementations/typescript/src/structural.ts",
@@ -1350,6 +1356,7 @@
           ]
         }
       ],
+      "evidenceStatus": "source-verified",
       "actorRef": ".#actor/application-developer"
     }
   ],

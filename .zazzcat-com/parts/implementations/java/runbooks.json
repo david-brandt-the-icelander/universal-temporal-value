@@ -14,7 +14,7 @@
         "mvn -q test"
       ],
       "verify": "mvn -q test exits with status 0. The native-first zone tests need a JDK whose tz database knows the 2026 and 2027 rules of New York and Paris.",
-      "details": "AGENTS.md section 3 gives `mvn -q test`; the README gives `mvn test`. After changing a UTV-first test between `// BEGIN` and `// END` markers, run `python3 tools/side_by_side.py` from the repository root, and `python3 tools/side_by_side.py --check` before finishing (AGENTS.md section 2).",
+      "details": "AGENTS.md section 3 gives `mvn -q test`; the README gives `mvn test`. After changing a UTV-first test between `// BEGIN` and `// END` markers, run `python3 tools/side_by_side.py` from the repository root, and `python3 tools/side_by_side.py --check` before finishing (AGENTS.md section 2). No CI runs this suite: the zizd validate step (`.zazzle/zizd/validate/run.sh`) runs only `tools/validate.py` and `tools/side_by_side.py --check`.",
       "evidenceStatus": "documented",
       "sources": [
         {
@@ -28,6 +28,10 @@
         {
           "path": "implementations/java/pom.xml",
           "symbol": "maven.compiler.release"
+        },
+        {
+          "path": ".zazzle/zizd/validate/run.sh",
+          "symbol": "side_by_side.py --check"
         }
       ]
     }

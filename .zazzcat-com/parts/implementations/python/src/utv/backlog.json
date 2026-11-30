@@ -130,6 +130,48 @@
           "relation": "relates-to"
         }
       ]
+    },
+    {
+      "id": "native-docstring-allow-loss",
+      "title": "Correct what utv.native's docstring says allow_loss permits",
+      "summary": "The module docstring of utv.native says years outside 1–9999 convert with allow_loss=True; the code refuses them whatever the caller passes.",
+      "type": "defect",
+      "expected": "The docstring a caller reads (help(utv.native)) matches the code: allow_loss=True truncates nanoseconds that aren't whole microseconds and keeps a zoned value as its asserted fixed offset; a year outside 1–9999 is always unsupported (out-of-native-range).",
+      "observed": "The module docstring lists \"Years outside 1–9999, nanoseconds that aren't whole microseconds, and a zoned value turned into a fixed offset\" as unsupported \"unless the caller passes allow_loss=True\". _native turns datetime's ValueError or OverflowError into unsupported (out-of-native-range) without looking at allow_loss, and tests/test_native.py ToNative.test_years_outside_native_range expects unsupported without allow_loss only.",
+      "acceptanceCriteria": [
+        "native.py's module docstring says that years outside 1–9999 are always unsupported, or the code gains a lossy conversion for them and a test pins it."
+      ],
+      "origin": {
+        "kind": "code",
+        "reference": "implementations/python/src/utv/native.py",
+        "description": "The module docstring's third rule, compared with _native, _microseconds and to_datetime."
+      },
+      "status": "open",
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": "implementations/python/src/utv/native.py",
+          "symbol": "_native"
+        },
+        {
+          "path": "implementations/python/src/utv/native.py",
+          "symbol": "to_datetime"
+        },
+        {
+          "path": "implementations/python/tests/test_native.py",
+          "symbol": "ToNative.test_years_outside_native_range"
+        }
+      ],
+      "relationships": [
+        {
+          "ref": "implementations/python/src/utv#use-case/convert-native",
+          "relation": "affects"
+        },
+        {
+          "ref": "implementations/python#limitations/native-range",
+          "relation": "relates-to"
+        }
+      ]
     }
   ]
 }

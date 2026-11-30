@@ -39,7 +39,7 @@
           "symbol": "readCivil"
         }
       ],
-      "behavior": "Each factory builds the value's UTV JSON with a builder and reads it back with the JSON layer's checked readers. `of` throws a RangeError whose message ends in the diagnostic code (`day-out-of-range`, `month-out-of-range`, `field-out-of-range`, `offset-out-of-range`, `reversed-interval`, `unsupported-form`, `leap-second`); `tryOf` returns the same failure as an Outcome. Every value is immutable: its JSON is deep-frozen and its fields are private.",
+      "behavior": "Each factory builds the value's UTV JSON with a builder and reads it back with the JSON layer's checked readers. `of` throws a RangeError whose message ends in the diagnostic code (`day-out-of-range`, `month-out-of-range`, `field-out-of-range`, `offset-out-of-range`, `reversed-interval`, `unsupported-form`, `leap-second`); `tryOf` returns the same failure as an Outcome. Every value is immutable: its JSON is deep-frozen and its fields are private (an Interval's start and end are public readonly, frozen Bounds).",
       "outcome": "Code that holds a CivilDate, a CivilTime or an Interval holds a value that exists, and never has to check it again.",
       "constraints": [
         "Years are bigint; a number argument must be a safe integer, or the factory fails with field-out-of-range.",
@@ -72,7 +72,8 @@
           "path": "implementations/typescript/src/internal.ts",
           "symbol": "readCivil"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "outcomes-for-partial-operations",
@@ -120,7 +121,8 @@
           "path": "implementations/typescript/src/values.ts",
           "symbol": "total"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "month-end-none",
@@ -168,7 +170,8 @@
           "path": "implementations/typescript/src/values.ts",
           "symbol": "ZonedIntent.addMonths"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "wall-clock-arithmetic",
@@ -207,7 +210,8 @@
           "path": "implementations/typescript/src/values.ts",
           "symbol": "ZonedIntent.addHours"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "dst-gap-and-overlap",
@@ -248,7 +252,8 @@
           "path": "implementations/typescript/src/outcome.ts",
           "symbol": "ResolutionPolicy"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "explicit-zone-rules",
@@ -291,7 +296,8 @@
           "path": "implementations/typescript/src/context.ts",
           "symbol": "TemporalContext"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "no-hidden-environment",
@@ -325,7 +331,8 @@
           "path": "implementations/typescript/src/zones.ts",
           "symbol": "ZoneRules.load"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "zoned-ordering-needs-context",
@@ -361,7 +368,8 @@
           "path": "implementations/typescript/src/ops.ts",
           "symbol": "compare"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "exact-arithmetic",
@@ -405,7 +413,8 @@
           "path": "implementations/typescript/src/values.ts",
           "symbol": "decimal"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "three-valued-ranges",
@@ -444,7 +453,8 @@
           "path": "implementations/typescript/src/values.ts",
           "symbol": "Interval.contains"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "lossless-text-form",
@@ -498,7 +508,8 @@
           "path": "implementations/typescript/src/values.ts",
           "symbol": "parse"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "fail-closed-json",
@@ -538,7 +549,8 @@
           "path": "implementations/typescript/src/internal.ts",
           "symbol": "envelope"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "separate-validity-checks",
@@ -564,7 +576,8 @@
           "path": "implementations/typescript/src/structural.ts",
           "symbol": "validateStructural"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "native-interop-with-intent",
@@ -608,7 +621,8 @@
           "path": "implementations/typescript/src/values.ts",
           "symbol": "Instant.toDate"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     }
   ],
   "relatedViews": [

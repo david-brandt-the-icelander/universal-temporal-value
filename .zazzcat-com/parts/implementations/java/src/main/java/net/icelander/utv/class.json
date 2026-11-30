@@ -59,7 +59,7 @@
       "members": [
         "static CivilDate of(long year, int month, int day)",
         "static CivilDate of(BigInteger year, int month, int day)",
-        "static Outcome<CivilDate> tryOf(long year, int month, int day)",
+        "static Outcome<CivilDate> tryOf(long / BigInteger year, int month, int day)",
         "static Outcome<CivilDate> parse(String text)",
         "static Outcome<CivilDate> fromJson(JsonNode json)",
         "static CivilDate from(LocalDate date)",
@@ -88,6 +88,7 @@
         "static CivilYearMonth of(long year, int month)",
         "static Outcome<CivilYearMonth> tryOf(long year, int month)",
         "static Outcome<CivilYearMonth> parse(String text)",
+        "static Outcome<CivilYearMonth> fromJson(JsonNode json)",
         "BigInteger year(); int month()",
         "CivilYearMonth addMonths(long months); CivilYearMonth addYears(long years)",
         "int compareTo(CivilYearMonth other)"
@@ -104,6 +105,7 @@
         "static CivilTime of(int hour, int minute[, int second[, int nanosecond]])",
         "static Outcome<CivilTime> tryOf(int hour, int minute[, int second[, int nanosecond]])",
         "static Outcome<CivilTime> parse(String text)",
+        "static Outcome<CivilTime> fromJson(JsonNode json)",
         "static CivilTime from(LocalTime t)",
         "Outcome<LocalTime> toLocalTime()",
         "int hour(); int minute(); int second(); int nanosecond(); boolean hasSecond()",
@@ -122,6 +124,7 @@
         "static CivilDateTime of(long year, int month, int day, int hour, int minute[, int second[, int nanosecond]])",
         "static Outcome<CivilDateTime> tryOf(long year, int month, int day, int hour, int minute, int second, int nanosecond)",
         "static Outcome<CivilDateTime> parse(String text)",
+        "static Outcome<CivilDateTime> fromJson(JsonNode json)",
         "static CivilDateTime from(LocalDateTime t)",
         "Outcome<LocalDateTime> toLocalDateTime()",
         "CivilDate date(); CivilTime time()",
@@ -144,6 +147,7 @@
       "members": [
         "static FixedOffsetDateTime of(CivilDateTime dateTime, int offsetSeconds)",
         "static Outcome<FixedOffsetDateTime> parse(String text)",
+        "static Outcome<FixedOffsetDateTime> fromJson(JsonNode json)",
         "static FixedOffsetDateTime from(OffsetDateTime t)",
         "Outcome<OffsetDateTime> toOffsetDateTime()",
         "CivilDateTime dateTime(); int offsetSeconds()",
@@ -161,6 +165,7 @@
       "members": [
         "static ZonedIntent of(CivilDateTime dateTime, String zoneId)",
         "static Outcome<ZonedIntent> parse(String text)",
+        "static Outcome<ZonedIntent> fromJson(JsonNode json)",
         "static ZonedIntent from(ZonedDateTime t)",
         "Outcome<ZonedDateTime> toZonedDateTime()",
         "CivilDateTime dateTime(); String zoneId(); OptionalInt assertedOffsetSeconds()",
@@ -183,6 +188,7 @@
         "static Instant fromUnixSeconds(long seconds[, long nanoseconds])",
         "static Instant fromUnixNanoseconds(long nanoseconds)",
         "static Outcome<Instant> parse(String text)",
+        "static Outcome<Instant> fromJson(JsonNode json)",
         "static Instant from(java.time.Instant t)",
         "static Instant from(OffsetDateTime t)",
         "Outcome<java.time.Instant> toJavaInstant()",
@@ -207,6 +213,7 @@
         "static Period of(long years, long months, long weeks, long days, long hours, long minutes, long seconds)",
         "static Period years/months/weeks/days/hours/minutes/seconds(long n)",
         "static Outcome<Period> parse(String text)",
+        "static Outcome<Period> fromJson(JsonNode json)",
         "static Period from(java.time.Period p)",
         "Outcome<java.time.Period> toJavaPeriod()",
         "long years() … long seconds()",
@@ -224,6 +231,7 @@
         "static PosixSeconds of(long seconds)",
         "static PosixSeconds of(long numerator, long denominator)",
         "static PosixSeconds of(BigInteger numerator, BigInteger denominator)",
+        "static Outcome<PosixSeconds> fromJson(JsonNode json)",
         "static PosixSeconds from(Duration d)",
         "Outcome<Duration> toDuration()",
         "BigInteger numerator(); BigInteger denominator()",
@@ -240,6 +248,7 @@
       "members": [
         "static ElapsedSeconds of(long seconds)",
         "static ElapsedSeconds of(BigInteger numerator, BigInteger denominator)",
+        "static Outcome<ElapsedSeconds> fromJson(JsonNode json)",
         "BigInteger numerator(); BigInteger denominator()",
         "ElapsedSeconds negate()"
       ]
@@ -252,12 +261,14 @@
         "implementations/java/src/main/java/net/icelander/utv/Interval.java"
       ],
       "members": [
-        "static <T> Interval<T> halfOpen(T start, T end)",
-        "static <T> Interval<T> closed(T start, T end)",
-        "static <T> Interval<T> of(Bound<T> start, Bound<T> end)",
-        "static <T> Outcome<Interval<T>> tryOf(Bound<T> start, Bound<T> end)",
-        "static <T> Outcome<Interval<T>> parse(String text, Class<T> type)",
-        "static <T> Outcome<Interval<T>> fromJson(JsonNode json, Class<T> type)",
+        "static <T extends IntervalPoint<T>> Interval<T> halfOpen(T start, T end)",
+        "static <T extends IntervalPoint<T>> Interval<T> closed(T start, T end)",
+        "static <T extends IntervalPoint<T>> Interval<T> of(Bound<T> start, Bound<T> end)",
+        "static <T extends IntervalPoint<T>> Outcome<Interval<T>> tryOf(Bound<T> start, Bound<T> end)",
+        "static <T extends IntervalPoint<T>> Outcome<Interval<T>> parse(String text, Class<T> type)",
+        "static Outcome<Interval<?>> parse(String text)",
+        "static <T extends IntervalPoint<T>> Outcome<Interval<T>> fromJson(JsonNode json, Class<T> type)",
+        "static Outcome<Interval<?>> fromJson(JsonNode json)",
         "Bound<T> start(); Bound<T> end()",
         "Truth contains(T point)",
         "Truth overlaps(Interval<T> other)"
@@ -600,6 +611,7 @@
         "List<Diagnostic> diagnostics",
         "List<JsonNode> candidates",
         "static final String SCHEMA = \"utv-result/1.0\"",
+        "String schema()",
         "Optional<JsonNode> value()",
         "boolean isUnique()",
         "ObjectNode toJson()"

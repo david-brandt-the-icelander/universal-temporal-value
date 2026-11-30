@@ -1,7 +1,7 @@
 {
   "kind": "decisions",
   "title": "Design history: why UTV has its present shape",
-  "description": "UTV went through four internal drafts, developed through a series of design reviews, before being published as specification 1.0. The drafts were never released; their identifiers (utv/2, utv/3, utv/4) are not valid UTV 1.0 values (VERSIONING.md, Pre-release design history). These records say why the design has its present shape, so later revisions don't undo decisions without knowing the reasons for them. They were moved here from docs/design-history.md.",
+  "description": "UTV went through four internal drafts, developed through a series of design reviews, before being published as specification 1.0. The drafts were never released; their identifiers (utv/2, utv/3, utv/4) are not valid UTV 1.0 values (VERSIONING.md, Pre-release design history). These records say why the design has its present shape, so later revisions don't undo decisions without knowing the reasons for them. They were moved here from docs/design-history.md. The last record is an open question about who the zspace describes as actors.",
   "entities": [
     {
       "id": "v2-validate-resolve-compare",
@@ -223,6 +223,45 @@
           "ref": "schema#backlog/OI-11",
           "relation": "relates-to",
           "description": "The registry contract it asks to formalize."
+        }
+      ]
+    },
+    {
+      "id": "engine-implementer-actor",
+      "title": "Is an outside engine implementer an actor of this repository?",
+      "summary": "The vision names implementers of temporal engines, who build against the specification and its conformance material, as an audience; no view describes them yet.",
+      "status": "open",
+      "waitingOn": "Owner",
+      "context": "The actor view has two actors: the application developer, who calls a library, and the contributor, who changes the repository. The vision (.#vision) also names \"implementers of temporal engines, who build against the specification and its conformance material\", and the specification and conformance contracts list \"any outside reader or writer of UTV values\" and \"any outside tool that validates UTV JSON\" as consumers. Nothing in the repository shows how such an implementer uses it beyond reading the files, so no use case or journey was written for them.",
+      "options": [
+        {
+          "title": "Add an Engine implementer actor",
+          "consequences": "An actor record, and use cases in spec and conformance for what they do with the material (for example validating their engine against the examples and fixtures)."
+        },
+        {
+          "title": "Leave them as an audience of the vision only",
+          "consequences": "The zspace's actors stay the people the repository's own code and tools serve."
+        }
+      ],
+      "blocks": [
+        {
+          "ref": ".#actor",
+          "description": "Whether the actor view gets a third actor."
+        }
+      ],
+      "origin": {
+        "kind": "review",
+        "description": "Raised while reviewing the zspace against the code, after its conversion from .dev files."
+      },
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": "README.md",
+          "symbol": "Why this exists"
+        },
+        {
+          "path": "spec/SPECIFICATION.md",
+          "symbol": "§1 Objectives and anti-objectives"
         }
       ]
     }

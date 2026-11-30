@@ -1,7 +1,7 @@
 {
   "kind": "verification",
   "title": "Operation fixture verification",
-  "description": "Whether the libraries produce these outcomes is verified in each library's own .dev/verification.json.",
+  "description": "Whether the libraries produce these outcomes is verified in each library's own test-folder verification document.",
   "entities": [
     {
       "id": "everyday-fixtures-well-formed",

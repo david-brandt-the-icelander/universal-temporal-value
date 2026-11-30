@@ -20,8 +20,12 @@
       "symbol": "LANGUAGES"
     },
     {
-      "path": ".github/workflows/validate.yml",
-      "symbol": "jobs.structural"
+      "path": ".zazzle/zizd/validate/run.sh",
+      "symbol": "run.sh"
+    },
+    {
+      "path": ".zazzle/zizd/README.md",
+      "symbol": "The pipeline file"
     }
   ],
   "components": [
@@ -69,15 +73,9 @@
       "area": "tools"
     },
     {
-      "id": "workflows",
-      "name": "CI workflow",
-      "responsibility": "Runs the tooling's two checks on every push and pull request.",
-      "area": ".github/workflows"
-    },
-    {
-      "id": "github-actions",
-      "name": "GitHub Actions",
-      "responsibility": "Runs the workflow on ubuntu-latest.",
+      "id": "zizd",
+      "name": "zizd pipeline (zazzle)",
+      "responsibility": "The CI orchestrator outside this repository: its default pipeline for this repository has one step, validate, built from .zazzle/zizd/validate/, which runs the tooling's two checks.",
       "external": true
     }
   ],
@@ -117,12 +115,6 @@
       "to": "tools",
       "kind": "contains",
       "description": "Repository checks."
-    },
-    {
-      "from": "utv",
-      "to": "workflows",
-      "kind": "contains",
-      "description": "CI."
     },
     {
       "from": "schema",
@@ -191,16 +183,10 @@
       "description": "side_by_side.py writes and checks docs/side-by-side.md."
     },
     {
-      "from": "workflows",
+      "from": "zizd",
       "to": "tools",
       "kind": "depends-on",
-      "description": "Runs validate.py and side_by_side.py --check."
-    },
-    {
-      "from": "workflows",
-      "to": "github-actions",
-      "kind": "depends-on",
-      "description": "runs-on: ubuntu-latest."
+      "description": "Its validate step runs python3 tools/validate.py and python3 tools/side_by_side.py --check (.zazzle/zizd/validate/run.sh)."
     }
   ]
 }

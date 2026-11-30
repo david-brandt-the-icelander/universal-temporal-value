@@ -13,8 +13,8 @@
         "Commit docs/side-by-side.md with the test change.",
         "python3 tools/side_by_side.py --check"
       ],
-      "verify": "The check reports nothing out of date; CI runs the same check and fails otherwise.",
-      "evidenceStatus": "documented",
+      "verify": "The check reports nothing out of date; CI's zizd validate step (.zazzle/zizd/validate/run.sh) runs the same check and fails otherwise.",
+      "evidenceStatus": "source-verified",
       "sources": [
         {
           "path": "AGENTS.md",
@@ -25,8 +25,7 @@
           "symbol": "main"
         },
         {
-          "path": ".github/workflows/validate.yml",
-          "symbol": "jobs"
+          "path": ".zazzle/zizd/validate/run.sh"
         }
       ]
     }

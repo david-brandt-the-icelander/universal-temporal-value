@@ -15,7 +15,7 @@
         "From the repository root, run the repository checks: python3 tools/validate.py and python3 tools/side_by_side.py --check"
       ],
       "verify": "unittest reports OK, and both repository checks pass.",
-      "details": "The native-first zone examples and the zone tests of test_native.py read this machine's tz database, which must know the 2026–2027 rules of New York and Paris; test_native.py skips its ZoneInfo tests when America/New_York is missing, the example suites do not. The README says the library and the examples type-check with mypy --strict, but the repository gives no command or configuration for it.",
+      "details": "The native-first zone examples and the zone tests of test_native.py read this machine's tz database, which must know the 2026–2027 rules of New York and Paris; test_native.py skips its ZoneInfo tests when America/New_York is missing, the example suites do not. CI (the zizd validate step in .zazzle/zizd/validate/) runs only the two repository checks, never these tests, so they must be run by hand before a change is merged. The README says the library passes mypy --strict, but the repository gives no command or configuration for it.",
       "evidenceStatus": "documented",
       "sources": [
         {
@@ -33,6 +33,9 @@
         {
           "path": "implementations/python/tests/test_native.py",
           "symbol": "needs_tzdb"
+        },
+        {
+          "path": ".zazzle/zizd/validate/run.sh"
         }
       ]
     }

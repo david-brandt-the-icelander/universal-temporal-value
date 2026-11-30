@@ -19,7 +19,8 @@
           "path": "implementations/java/src/main/java/net/icelander/utv/Typed.java",
           "symbol": "Typed.fromNative"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "as",
@@ -33,7 +34,8 @@
           "path": "implementations/java/src/main/java/net/icelander/utv/JavaTime.java",
           "symbol": "JavaTime.As"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "fail",
@@ -51,7 +53,8 @@
           "path": "implementations/java/src/main/java/net/icelander/utv/Fail.java",
           "symbol": "Fail.run"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     }
   ]
 }

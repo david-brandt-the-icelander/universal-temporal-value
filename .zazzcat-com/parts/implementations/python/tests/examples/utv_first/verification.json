@@ -123,9 +123,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks a-date, feb-30, weekday-week, add-days, month-end, days-between, compare-dates in BEGIN/END markers."
+          "description": "Supplies the side-by-side tasks a-date, feb-30, weekday-week, add-days, month-end, days-between, compare-dates (the BEGIN/END markers in test_civil_date.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -174,15 +174,6 @@
           "path": "implementations/python/tests/examples/utv_first/test_civil_date.py",
           "symbol": "TestLt"
         }
-      ],
-      "x-icelander-tasks": [
-        "a-date",
-        "feb-30",
-        "weekday-week",
-        "add-days",
-        "month-end",
-        "days-between",
-        "compare-dates"
       ]
     },
     {
@@ -251,9 +242,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks time-of-day in BEGIN/END markers."
+          "description": "Supplies the side-by-side task time-of-day (the BEGIN/END markers in test_civil_time.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -262,9 +253,6 @@
           "path": "implementations/python/tests/examples/utv_first/test_civil_time.py",
           "symbol": "TestOf"
         }
-      ],
-      "x-icelander-tasks": [
-        "time-of-day"
       ]
     },
     {
@@ -324,9 +312,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks datetime-plus-hours in BEGIN/END markers."
+          "description": "Supplies the side-by-side task datetime-plus-hours (the BEGIN/END markers in test_civil_date_time.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -351,9 +339,6 @@
           "path": "implementations/python/tests/examples/utv_first/test_civil_date_time.py",
           "symbol": "TestAtOffset"
         }
-      ],
-      "x-icelander-tasks": [
-        "datetime-plus-hours"
       ]
     },
     {
@@ -433,9 +418,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks meeting-in-paris, dst-gap, dst-overlap, day-vs-24h in BEGIN/END markers."
+          "description": "Supplies the side-by-side tasks meeting-in-paris, dst-gap, dst-overlap, day-vs-24h (the BEGIN/END markers in test_zoned_intent.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -452,12 +437,6 @@
           "path": "implementations/python/tests/examples/fixtures.py",
           "symbol": "demo_zone_rules"
         }
-      ],
-      "x-icelander-tasks": [
-        "meeting-in-paris",
-        "dst-gap",
-        "dst-overlap",
-        "day-vs-24h"
       ]
     },
     {
@@ -489,9 +468,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks compare-dates in BEGIN/END markers."
+          "description": "Supplies the side-by-side task compare-dates (the BEGIN/END markers in test_temporal_context.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -504,9 +483,6 @@
           "path": "implementations/python/tests/examples/fixtures.py",
           "symbol": "demo_zone_rules"
         }
-      ],
-      "x-icelander-tasks": [
-        "compare-dates"
       ]
     },
     {
@@ -578,9 +554,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks now, timestamps, day-vs-24h, meeting-in-paris in BEGIN/END markers."
+          "description": "Supplies the side-by-side tasks now, timestamps, day-vs-24h, meeting-in-paris (the BEGIN/END markers in test_instant.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -609,12 +585,6 @@
           "path": "implementations/python/tests/examples/fixtures.py",
           "symbol": "demo_zone_rules"
         }
-      ],
-      "x-icelander-tasks": [
-        "now",
-        "timestamps",
-        "day-vs-24h",
-        "meeting-in-paris"
       ]
     },
     {
@@ -736,9 +706,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks ranges in BEGIN/END markers."
+          "description": "Supplies the side-by-side task ranges (the BEGIN/END markers in test_interval.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -755,9 +725,6 @@
           "path": "implementations/python/tests/examples/utv_first/test_interval.py",
           "symbol": "TestOf"
         }
-      ],
-      "x-icelander-tasks": [
-        "ranges"
       ]
     },
     {
@@ -790,9 +757,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks parse-offsets in BEGIN/END markers."
+          "description": "Supplies the side-by-side task parse-offsets (the BEGIN/END markers in test_parse.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -801,9 +768,6 @@
           "path": "implementations/python/tests/examples/utv_first/test_parse.py",
           "symbol": "TestParse"
         }
-      ],
-      "x-icelander-tasks": [
-        "parse-offsets"
       ]
     },
     {
@@ -848,9 +812,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Wraps the tests of tasks now, round-trip in BEGIN/END markers."
+          "description": "Supplies the side-by-side tasks now, round-trip (the BEGIN/END markers in test_interop.py)."
         }
       ],
       "evidenceStatus": "source-verified",
@@ -863,10 +827,6 @@
           "path": "implementations/python/tests/examples/utv_first/test_interop.py",
           "symbol": "TestToNative"
         }
-      ],
-      "x-icelander-tasks": [
-        "now",
-        "round-trip"
       ]
     },
     {

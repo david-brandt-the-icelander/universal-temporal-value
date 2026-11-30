@@ -1,0 +1,54 @@
+{
+  "kind": "pipeline",
+  "title": "CI pipeline",
+  "description": "What the zizd pipeline checks for this repository.",
+  "entities": [
+    {
+      "id": "default",
+      "title": "zizd default pipeline",
+      "summary": "One step, validate: the structural checks of the specification material and the side-by-side page check, in a pinned Python 3.12 container. It only checks; nothing is built or deployed.",
+      "trigger": "Commits to the repository, as the zazzle orchestrator's pipeline file for it says: it names the repository with no path filter and supersedes an older run with a newer one. The pipeline file lives in the orchestrator, not here; .zazzle/zizd/README.md holds the copy that goes there.",
+      "checks": [
+        "python3 tools/validate.py: the schemas, the conformance examples and scenarios, the specification's embedded examples and the operation fixtures (tools#operation/validate-structure).",
+        "python3 tools/side_by_side.py --check: docs/side-by-side.md matches the UTV-first example tests (tools#operation/check-side-by-side)."
+      ],
+      "notChecked": [
+        "The five libraries' own test suites (dotnet test, mvn -q test, the Python unittest run, npm test, cargo test).",
+        "The zspace checker (Meta/Agents/Zspace/check.py)."
+      ],
+      "secrets": [
+        "None: no step reads a configuration key, and nothing goes in deploy_keys."
+      ],
+      "details": "The step's image is python:3.12.16-slim-bookworm, pinned by tag and digest, with jsonschema and its dependencies pinned in .zazzle/zizd/validate/requirements.txt. Both tools only read the repository, so the step runs on the checkout in place. It replaced the GitHub Actions workflow .github/workflows/validate.yml, removed in commit 114c04e.",
+      "evidenceStatus": "documented",
+      "sources": [
+        {
+          "path": ".zazzle/zizd/README.md",
+          "symbol": "The pipeline file"
+        },
+        {
+          "path": ".zazzle/zizd/README.md",
+          "symbol": "What is not here"
+        },
+        {
+          "path": ".zazzle/zizd/validate/run.sh",
+          "symbol": "run.sh"
+        },
+        {
+          "path": ".zazzle/zizd/validate/Dockerfile",
+          "symbol": "FROM"
+        }
+      ],
+      "relationships": [
+        {
+          "relation": "depends-on",
+          "ref": "tools#operation/validate-structure"
+        },
+        {
+          "relation": "depends-on",
+          "ref": "tools#operation/check-side-by-side"
+        }
+      ]
+    }
+  ]
+}

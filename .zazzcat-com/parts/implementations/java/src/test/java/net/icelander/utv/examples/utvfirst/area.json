@@ -10,7 +10,7 @@
       "boundaries": [
         "UTV zone operations use only the pinned demo rules, through Fixtures.demoZoneRules.",
         "Where the java.time side of an expectation reads the host's tz database, the class comment says so.",
-        "Tests mirror production (AGENTS.md 1.9): each test class is named after the class it exercises, and verification.json names it."
+        "Tests mirror production (AGENTS.md 1.9): each test class is named after the class it exercises, and the verification document of its area names it."
       ],
       "evidenceStatus": "source-verified",
       "sources": [

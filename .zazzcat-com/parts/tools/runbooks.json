@@ -5,7 +5,7 @@
     {
       "id": "run-repository-checks",
       "title": "Run the repository checks",
-      "summary": "Install the one dependency and run the two checks CI runs.",
+      "summary": "Install the one dependency and run the two checks the CI pipeline's validate step runs.",
       "purpose": "setup",
       "when": "Before pushing any change to spec/, schema/, conformance/, docs/side-by-side.md or a UTV-first example test.",
       "steps": [
@@ -21,12 +21,12 @@
           "symbol": "jsonschema"
         },
         {
-          "path": ".github/workflows/validate.yml",
-          "symbol": "jobs.structural.steps"
-        },
-        {
           "path": "AGENTS.md",
           "symbol": "3. Running the tests"
+        },
+        {
+          "path": ".zazzle/zizd/validate/run.sh",
+          "symbol": "run.sh"
         }
       ]
     }

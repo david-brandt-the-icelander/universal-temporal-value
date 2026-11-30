@@ -1,6 +1,6 @@
 # UTV 1.0 — Open issues
 
-UTV 1.0 has known gaps and inconsistencies. Each one needs a decision before an implementation can claim the affected profile. They were found while turning the design package into this repository, or were already flagged in the design discussion (the design history in [`.zazzcat-com/parts/spec/decisions.json`](../.zazzcat-com/parts/decisions.json)).
+UTV 1.0 has known gaps and inconsistencies. Each one needs a decision before an implementation can claim the affected profile. They were found while turning the design package into this repository, or were already flagged in the design discussion (the design history in [`.zazzcat-com/parts/decisions.json`](../.zazzcat-com/parts/decisions.json)).
 
 None of them changes the architecture. They are formalization work.
 
@@ -14,10 +14,10 @@ Each issue is a record under its ID in the zspace area it concerns: a question w
 
 | IDs | Group | Recorded in |
 |---|---|---|
-| OI-01 … OI-06 | Prose and schema field mismatches | [`.zazzcat-com/parts/spec/spec/decisions.json`](../.zazzcat-com/parts/spec/decisions.json) |
-| OI-07 … OI-09 | Vocabulary inconsistencies | [`.zazzcat-com/parts/spec/spec/decisions.json`](../.zazzcat-com/parts/spec/decisions.json) |
-| OI-10, OI-11 | Missing schemas (result envelope, registry entries) | [`.zazzcat-com/parts/spec/schema/backlog.json`](../.zazzcat-com/parts/schema/backlog.json) |
-| OI-12 | Executable semantic fixtures | [`.zazzcat-com/parts/spec/conformance/scenarios/backlog.json`](../.zazzcat-com/parts/conformance/scenarios/backlog.json) |
-| OI-13, OI-17, OI-18 | Adapter mappings, unnamed operations, JSON authoring form | [`.zazzcat-com/parts/spec/spec/backlog.json`](../.zazzcat-com/parts/spec/backlog.json) |
-| OI-14, OI-15 | Design questions deferred to library APIs | [`.zazzcat-com/parts/spec/spec/decisions.json`](../.zazzcat-com/parts/spec/decisions.json) |
-| OI-16 | Examples for `constraint` and `calendar-rule` | [`.zazzcat-com/parts/spec/conformance/examples/backlog.json`](../.zazzcat-com/parts/conformance/examples/backlog.json) |
+| OI-01 … OI-06 | Prose and schema field mismatches | [`.zazzcat-com/parts/spec/decisions.json`](../.zazzcat-com/parts/spec/decisions.json) |
+| OI-07 … OI-09 | Vocabulary inconsistencies | [`.zazzcat-com/parts/spec/decisions.json`](../.zazzcat-com/parts/spec/decisions.json) |
+| OI-10, OI-11 | Missing schemas (result envelope, registry entries) | [`.zazzcat-com/parts/schema/backlog.json`](../.zazzcat-com/parts/schema/backlog.json) |
+| OI-12 | Executable semantic fixtures | [`.zazzcat-com/parts/conformance/scenarios/backlog.json`](../.zazzcat-com/parts/conformance/scenarios/backlog.json) |
+| OI-13, OI-17, OI-18 | Adapter mappings, unnamed operations, JSON authoring form | [`.zazzcat-com/parts/spec/backlog.json`](../.zazzcat-com/parts/spec/backlog.json) |
+| OI-14, OI-15 | Design questions deferred to library APIs | [`.zazzcat-com/parts/spec/decisions.json`](../.zazzcat-com/parts/spec/decisions.json) |
+| OI-16 | Examples for `constraint` and `calendar-rule` | [`.zazzcat-com/parts/conformance/examples/backlog.json`](../.zazzcat-com/parts/conformance/examples/backlog.json) |

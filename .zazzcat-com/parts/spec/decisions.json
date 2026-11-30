@@ -1,7 +1,7 @@
 {
   "kind": "decisions",
   "title": "Specification decisions waiting on the owner",
-  "description": "The open issues of UTV 1.0 that need a decision, under their OI IDs (spec/OPEN-ISSUES.md links here), and one question raised by the .dev convention itself.",
+  "description": "The open issues of UTV 1.0 that need a decision, under their OI IDs (spec/OPEN-ISSUES.md links here), and one question about where the normative decision list should live.",
   "entities": [
     {
       "id": "OI-01",
@@ -426,7 +426,7 @@
           "description": "The design-history decision this issue came from."
         }
       ],
-      "x-icelander-currentPosition": "Not a wire kind: interval already carries the semantics. Libraries MAY offer a range name or constructor that produces interval values."
+      "details": "**Current position:** Not a wire kind: interval already carries the semantics. Libraries MAY offer a range name or constructor that produces interval values."
     },
     {
       "id": "OI-15",
@@ -470,39 +470,39 @@
           "description": "The design-history decision this issue came from."
         }
       ],
-      "x-icelander-currentPosition": "In core for 1.0 (series, sample). Revisit if implementations show the core is too heavy."
+      "details": "**Current position:** In core for 1.0 (series, sample). Revisit if implementations show the core is too heavy."
     },
     {
       "id": "normative-documents-stay-markdown",
-      "title": "Should the normative decision list also become .dev records?",
-      "summary": "spec/DECISIONS.md is a decision log, but it is part of the normative specification, so it was left in place rather than moved into decisions.json.",
+      "title": "Should the normative decision list also become zspace records?",
+      "summary": "spec/DECISIONS.md is a decision log, but it is part of the normative specification, so it was left in place rather than moved into the zspace's decisions documents.",
       "status": "open",
       "waitingOn": "Owner",
-      "context": "HASD keeps decisions as records in .#decisions. spec/DECISIONS.md lists the 20 binding design decisions and the API design requirements; other documents cite it as normative (\"DECISIONS item 18\"), and the README tells readers to start with it after SPECIFICATION.md. Moving it would move normative text out of the specification. The same applies to the specification's CHANGELOG.md, which VERSIONING.md requires and which a versions.json would duplicate.",
+      "context": "The zspace keeps decisions as records (the design history is in .#decisions, the open issues in spec#decisions). spec/DECISIONS.md lists the 20 binding design decisions and the API design requirements; other documents cite it as normative (\"DECISIONS item 18\"), and the README tells readers to start with it after SPECIFICATION.md. Moving it would move normative text out of the specification. The same applies to the specification's CHANGELOG.md, which VERSIONING.md requires and which a spec#versions document would duplicate.",
       "options": [
         {
           "title": "Keep the Markdown as the single source",
-          "consequences": "The explorer shows no decisions for the specification's core design; .dev records link to the Markdown instead."
+          "consequences": "The explorer shows no decisions for the specification's core design; zspace records link to the Markdown instead."
         },
         {
           "title": "Move the decisions into spec#decisions and reduce DECISIONS.md to a link",
-          "consequences": "One machine-readable list; the normative text then lives in a .dev file, and citations of DECISIONS items must change."
+          "consequences": "One machine-readable list; the normative text then lives in a zspace document, and citations of DECISIONS items must change."
         },
         {
           "title": "Keep both, generated one from the other",
-          "consequences": "Needs a generator and a check in CI."
+          "consequences": "Needs a generator, and a check in the CI pipeline's validate step."
         }
       ],
       "blocks": [
         {
           "path": "spec/DECISIONS.md",
-          "description": "Its form, and whether a spec/.dev/versions.json is wanted."
+          "description": "Its form, and whether a versions document is wanted for the specification."
         }
       ],
       "origin": {
         "kind": "document",
         "reference": "AGENTS.md",
-        "description": "Raised while installing the HASD .dev convention: decision logs become .dev records, but this one is normative."
+        "description": "Raised while moving the repository's knowledge files into the zspace (the former HASD .dev convention): decision logs become records, but this one is normative."
       },
       "evidenceStatus": "documented",
       "sources": [

@@ -162,7 +162,7 @@
       "from": "java",
       "to": "schema",
       "kind": "depends-on",
-      "description": "Its kind table (KindTable) is a hand copy from the schema; nothing checks the copy."
+      "description": "Its kind table (KindTable) is a hand copy from the schema; a test checks only that it has 26 kinds (ConformanceTest)."
     },
     {
       "from": "typescript",

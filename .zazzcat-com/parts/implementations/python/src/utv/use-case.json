@@ -191,7 +191,8 @@
           ]
         }
       ],
-      "actorRef": ".#actor/application-developer"
+      "actorRef": ".#actor/application-developer",
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "add-months",
@@ -361,7 +362,8 @@
           ]
         }
       ],
-      "actorRef": ".#actor/application-developer"
+      "actorRef": ".#actor/application-developer",
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "resolve-a-zoned-time",
@@ -543,7 +545,7 @@
         },
         {
           "atStep": "intend",
-          "condition": "The zone id isn't shaped like Area/Location.",
+          "condition": "The zone id isn't shaped like an IANA zone id (segments of letters, digits, _ . + and -, separated by /).",
           "outcome": "OutcomeError (invalid, syntax).",
           "sources": [
             {
@@ -641,7 +643,8 @@
           ]
         }
       ],
-      "actorRef": ".#actor/application-developer"
+      "actorRef": ".#actor/application-developer",
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "compare-values",
@@ -803,7 +806,8 @@
           ]
         }
       ],
-      "actorRef": ".#actor/application-developer"
+      "actorRef": ".#actor/application-developer",
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "convert-native",
@@ -1058,7 +1062,8 @@
           ]
         }
       ],
-      "actorRef": ".#actor/application-developer"
+      "actorRef": ".#actor/application-developer",
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "read-and-write-text",
@@ -1288,7 +1293,8 @@
           ]
         }
       ],
-      "actorRef": ".#actor/application-developer"
+      "actorRef": ".#actor/application-developer",
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "validate-utv-json",
@@ -1535,7 +1541,8 @@
           ]
         }
       ],
-      "actorRef": ".#actor/application-developer"
+      "actorRef": ".#actor/application-developer",
+      "evidenceStatus": "source-verified"
     }
   ],
   "relatedViews": [

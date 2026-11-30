@@ -7,7 +7,7 @@
       "title": "Keep the bundled schema identical to schema/ in CI",
       "summary": "The package carries a copy of schema/utv-1.0.schema.json. Only the Python tests compare the two, and CI does not run them.",
       "type": "debt",
-      "compromise": "validate_structural reads a copy of the schema, so that an installed package works without the repository. The copy is kept identical by one test, tests/test_conformance.py BundledSchema, which runs only when someone runs the Python tests.",
+      "compromise": "validate_structural reads a copy of the schema, so that an installed package works without the repository. The copy is kept identical by one test, tests/test_conformance.py BundledSchema, which runs only when someone runs the Python tests: CI is the zizd validate step (.zazzle/zizd/validate/run.sh), which runs tools/validate.py and tools/side_by_side.py --check and no library test suite.",
       "cost": "A change to schema/utv-1.0.schema.json that nobody follows with the Python tests leaves validate_structural checking values against the old schema, while every other check in the repository passes. It is also the one place where a library reads a copy of shared material instead of the file at the repository root (implementations#requirements, shared-conformance-material).",
       "acceptanceCriteria": [
         "A check that CI runs fails when the two files differ, or the package build copies the file from schema/ so there is nothing to keep in step.",
@@ -33,8 +33,7 @@
           "symbol": "BundledSchema"
         },
         {
-          "path": ".github/workflows/validate.yml",
-          "symbol": "jobs"
+          "path": ".zazzle/zizd/validate/run.sh"
         }
       ],
       "relationships": [

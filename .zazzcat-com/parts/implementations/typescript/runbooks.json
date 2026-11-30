@@ -15,7 +15,7 @@
         "npm run build compiles without running the tests"
       ],
       "verify": "npm test passes. The tests read conformance/ from the repository root, so run them inside a full checkout.",
-      "details": "Toolchain: package.json pins typescript 6.0.2 and names no Node.js version (there is no engines field); tsconfig.json targets ES2022 with NodeNext modules. The README shows only `npm test`; the npm install step is what package.json and package-lock.json require for tsc to exist. The example tests that compare with Intl.DateTimeFormat read the host's tz database, which must know the 2026–2027 rules of New York and Paris.",
+      "details": "Toolchain: package.json pins typescript 6.0.2 and names no Node.js version (there is no engines field); tsconfig.json targets ES2022 with NodeNext modules. The README shows only `npm test`; the npm install step is what package.json and package-lock.json require for tsc to exist. The example tests that compare with Intl.DateTimeFormat read the host's tz database, which must know the 2026–2027 rules of New York and Paris. The repository's CI step (`.zazzle/zizd/validate/`) runs only `tools/validate.py` and `tools/side_by_side.py --check`, not this suite, so npm test has to be run locally.",
       "evidenceStatus": "documented",
       "sources": [
         {

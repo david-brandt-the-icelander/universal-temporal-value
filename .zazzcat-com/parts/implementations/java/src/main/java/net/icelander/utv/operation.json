@@ -1,7 +1,7 @@
 {
   "kind": "operation",
   "title": "net.icelander.utv operations",
-  "description": "The public entrypoints of the typed API and of the 0.2 JSON layer, without accessors, toJson and toString. Every one is a pure query; overloads are folded into one entry where they behave the same. Static methods are listed as exported functions; the entrypoint names their class.",
+  "description": "The public entrypoints of the typed API and of the 0.2 JSON layer, without accessors, toJson and toString. Every one is a query: none changes state, and only ZoneRules.load reads anything outside the process (the file it is given); overloads are folded into one entry where they behave the same. Static methods are listed as exported functions; the entrypoint names their class.",
   "sources": [
     {
       "path": "implementations/java/src/main/java/net/icelander/utv/CivilDate.java",
@@ -131,12 +131,16 @@
         },
         {
           "path": "implementations/java/src/main/java/net/icelander/utv/CivilDate.java",
+          "symbol": "CivilDate.addYears"
+        },
+        {
+          "path": "implementations/java/src/main/java/net/icelander/utv/CivilDate.java",
           "symbol": "CivilDate.constrained"
         }
       ],
       "entrypoint": {
         "path": "implementations/java/src/main/java/net/icelander/utv/CivilDate.java",
-        "symbol": "CivilDate.constrained"
+        "symbol": "CivilDate.addMonths"
       },
       "action": "query",
       "transport": "method of CivilDate",

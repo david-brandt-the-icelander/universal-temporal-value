@@ -55,7 +55,8 @@
           "path": "implementations/python/src/utv/values.py",
           "symbol": "CivilDate.add"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "dst-gap-and-overlap",
@@ -100,7 +101,8 @@
           "path": "implementations/python/src/utv/policy.py",
           "symbol": "ResolutionPolicy"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "explicit-zone-rules",
@@ -139,7 +141,8 @@
           "path": "implementations/python/src/utv/zones.py",
           "symbol": "to_zone"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "exact-timeline",
@@ -183,7 +186,8 @@
           "path": "implementations/python/src/utv/text.py",
           "symbol": "decimal_text"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "arbitrary-precision-years",
@@ -222,7 +226,8 @@
           "path": "implementations/python/src/utv/iso.py",
           "symbol": "_fmt_year"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "valid-by-construction",
@@ -264,7 +269,8 @@
           "path": "implementations/python/src/utv/values.py",
           "symbol": "_try"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "typed-outcomes",
@@ -302,7 +308,8 @@
           "path": "implementations/python/src/utv/outcome.py",
           "symbol": "failure"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "zoned-wall-clock-arithmetic",
@@ -334,7 +341,8 @@
           "path": "implementations/python/src/utv/values.py",
           "symbol": "ZonedIntent.add_days"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "three-valued-intervals",
@@ -377,7 +385,8 @@
           "path": "implementations/python/src/utv/values.py",
           "symbol": "Interval"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "lossless-text-form",
@@ -425,7 +434,8 @@
           "path": "implementations/python/src/utv/values.py",
           "symbol": "parse"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "fail-closed-json",
@@ -468,7 +478,8 @@
           "path": "implementations/python/src/utv/values.py",
           "symbol": "from_json"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "no-host-environment",
@@ -506,7 +517,8 @@
           "path": "implementations/python/src/utv/values.py",
           "symbol": "Instant.from_unix_nanoseconds"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "native-interop-intent",
@@ -549,7 +561,8 @@
           "path": "implementations/python/src/utv/interop.py",
           "symbol": "to_native"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     }
   ],
   "relatedViews": [
