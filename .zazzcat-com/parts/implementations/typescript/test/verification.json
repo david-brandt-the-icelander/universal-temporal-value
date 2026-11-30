@@ -211,6 +211,36 @@
           "path": "implementations/typescript/test/envelope.test.ts",
           "symbol": "result envelope shape",
           "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/envelope.test.ts",
+          "symbol": "utv/1.0 instant is valid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/envelope.test.ts",
+          "symbol": "missing schema is invalid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/envelope.test.ts",
+          "symbol": "non-string schema is invalid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/envelope.test.ts",
+          "symbol": "malformed JSON is invalid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/envelope.test.ts",
+          "symbol": "instant with both ticks and coordinate is invalid",
+          "command": "npm test"
         }
       ],
       "evidenceStatus": "source-verified",
@@ -252,7 +282,7 @@
         "29 February is valid in 2024, 2000, year 0, year −4 and a 24-digit leap year, and invalid in 2026 and 1900.",
         "30 February, 31 April, month 13 and day 0 are invalid; 31 December is valid; 29 February without a year is valid.",
         "Another calendar and another kind are unsupported; a structurally invalid value stays invalid.",
-        "isLeapYear follows the four Gregorian rules."
+        "isLeapYear is true for 2024 and false for 2100."
       ],
       "checks": [
         {
@@ -295,6 +325,66 @@
           "type": "automated",
           "path": "implementations/typescript/test/civil.test.ts",
           "symbol": "isLeapYear",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "Feb 29 2024 is valid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "Feb 29 2026 is invalid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "Feb 29 2000 is valid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "Feb 29 year 0 (proleptic) is valid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "Feb 29 year -4 is valid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "Apr 31 is invalid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "month 13 is invalid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "day 0 is invalid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "Dec 31 is valid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/civil.test.ts",
+          "symbol": "other kinds are unsupported",
           "command": "npm test"
         }
       ],
@@ -399,6 +489,12 @@
           "type": "automated",
           "path": "implementations/typescript/test/api.test.ts",
           "symbol": "operations never throw on garbage",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/api.test.ts",
+          "symbol": "period: positional and named forms agree, zeros dropped",
           "command": "npm test"
         }
       ],
@@ -724,6 +820,66 @@
           "type": "automated",
           "path": "implementations/typescript/test/native.test.ts",
           "symbol": "huge year to plain date is unsupported",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "Date at a fixed offset",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "Invalid Date is invalid",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "Date in a zone outside the rules is unsupported",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "negative Date milliseconds floor correctly",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "instant to Date is lossless at millisecond precision",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "bigint epoch milliseconds",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "sub-millisecond to epoch milliseconds reports loss",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "plain date to UTV and back",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "plain date with month 0 is invalid (months are 1-based)",
+          "command": "npm test"
+        },
+        {
+          "type": "automated",
+          "path": "implementations/typescript/test/native.test.ts",
+          "symbol": "zoned date to plain date is unsupported",
           "command": "npm test"
         }
       ],

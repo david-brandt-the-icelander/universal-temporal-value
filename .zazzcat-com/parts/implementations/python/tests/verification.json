@@ -163,7 +163,7 @@
           "command": "cd implementations/python && PYTHONPATH=src python3 -m unittest discover -s tests"
         }
       ],
-      "details": "The only check that keeps the copy in step, and CI doesn't run it (src/utv/data/.dev/backlog.json, schema-copy-outside-ci).",
+      "details": "The only check that keeps the copy in step, and CI (the zizd validate step) doesn't run it ([schema-copy-outside-ci](implementations/python/src/utv/data#backlog/schema-copy-outside-ci)).",
       "relationships": [
         {
           "ref": "schema#contracts/utv-1-0-schema",
@@ -398,7 +398,7 @@
         "A naive datetime is floating, and never read as an instant, offset or zoned (local-zone).",
         "A fixed timezone needs an intent (intent-required); an unknown tzinfo or intent is refused; a timedelta needs an intent.",
         "A ZoneInfo datetime asserts the offset of its fold; a gap is not silently shifted; ZoneInfo(\"localtime\") is refused.",
-        "Conversions back round-trip; years outside 1–9999 and sub-microsecond values are unsupported unless allow_loss, which reports precision-loss; a zoned value needs tz or reports zone-dropped.",
+        "Conversions back round-trip; an impossible date is invalid; years outside 1–9999 are unsupported; sub-microsecond values are unsupported unless allow_loss, which truncates and reports precision-loss; a zoned value needs tz or, with allow_loss, reports zone-dropped; a calendar period has no timedelta.",
         "An asserted offset picks the fold; without one an overlap is multiple and a gap none; the tz must be the same zone."
       ],
       "checks": [

@@ -164,7 +164,8 @@
       "sources": [
         "implementations/csharp/src/Utv/Diagnostic.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "bcl.JsonDocument",

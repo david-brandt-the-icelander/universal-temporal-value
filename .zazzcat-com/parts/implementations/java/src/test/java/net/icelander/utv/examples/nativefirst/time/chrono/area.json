@@ -8,7 +8,7 @@
       "summary": "The native-first examples for java.time.chrono: HijrahDate, compared with UTV's handling of another calendar.",
       "purpose": "Mirrors the java.time.chrono package: one test class per java.time class, compared with UTV.",
       "boundaries": [
-        "Tests mirror production (AGENTS.md 1.9): each test class is named after the class it exercises, and verification.json names it."
+        "Tests mirror production (AGENTS.md 1.9): each test class is named after the class it exercises, and the verification document of its area names it."
       ],
       "evidenceStatus": "source-verified",
       "sources": [

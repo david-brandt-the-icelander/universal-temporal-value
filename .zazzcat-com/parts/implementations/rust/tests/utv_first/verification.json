@@ -122,6 +122,11 @@
         {
           "ref": "docs#requirements/example-scenario-catalog",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks a-date, feb-30, weekday-week, add-days, month-end, days-between, compare-dates (BEGIN/END markers in civil_date.rs)."
         }
       ]
     },
@@ -241,6 +246,11 @@
         {
           "ref": "docs#requirements/example-scenario-catalog",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks time-of-day, datetime-plus-hours, round-trip, parse-offsets, now (BEGIN/END markers in civil_time.rs, civil_date_time.rs, fixed_offset_date_time.rs, parse.rs and interop_chrono.rs)."
         }
       ]
     },
@@ -314,6 +324,11 @@
           "ref": "conformance#contracts/demo-zone-rules",
           "relation": "verifies",
           "description": "Through tests/fixtures."
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks meeting-in-paris, dst-gap, dst-overlap, day-vs-24h, compare-dates (BEGIN/END markers in zoned_intent.rs, instant.rs (in_zone) and temporal_context.rs)."
         }
       ]
     },
@@ -404,6 +419,11 @@
         {
           "ref": "docs#requirements/example-scenario-catalog",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks now, timestamps, day-vs-24h (BEGIN/END markers in instant.rs)."
         }
       ]
     },
@@ -452,6 +472,11 @@
         {
           "ref": "docs#requirements/example-scenario-catalog",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks ranges (BEGIN/END markers in interval.rs)."
         }
       ]
     },

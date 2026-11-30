@@ -500,6 +500,7 @@
       "result": "unique with the fixed-offset date-time, operation toOffset.",
       "failures": [
         "invalid (offset-out-of-range): beyond ±18:00.",
+        "unsupported (unsupported-operand): not a POSIX instant (read_instant); an instant given by coordinate is unsupported (unsupported-form).",
         "unsupported (implementation-limit): a fraction finer than a nanosecond."
       ]
     },

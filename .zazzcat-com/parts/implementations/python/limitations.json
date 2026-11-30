@@ -179,7 +179,7 @@
       "id": "native-range",
       "title": "datetime's range and precision",
       "summary": "Converting to datetime holds only years 1–9999 and whole microseconds; UTC offsets with fractions of a second can't be converted from datetime.",
-      "impact": "Such conversions are unsupported (out-of-native-range, unsupported-operand) unless allow_loss=True, which reports what it dropped.",
+      "impact": "A year outside 1–9999 is unsupported (out-of-native-range) and a sub-second UTC offset unsupported (unsupported-operand), whatever the caller passes. Nanoseconds that aren't whole microseconds are unsupported (out-of-native-range) unless allow_loss=True, which truncates them and reports precision-loss.",
       "evidenceStatus": "source-verified",
       "sources": [
         {
@@ -201,7 +201,7 @@
       "title": "Python's int–string conversion limit",
       "summary": "An integer string longer than Python's int–string conversion limit (4300 digits by default) can't be read.",
       "impact": "Such a year gives resource-limit (implementation-limit) in the JSON layer and Unsupported in the typed layer.",
-      "details": "The status differs from the shared code table (src/utv/.dev/backlog.json, implementation-limit-status).",
+      "details": "The status differs from the shared code table ([implementation-limit-status](implementations/python/src/utv#backlog/implementation-limit-status)).",
       "evidenceStatus": "source-verified",
       "sources": [
         {

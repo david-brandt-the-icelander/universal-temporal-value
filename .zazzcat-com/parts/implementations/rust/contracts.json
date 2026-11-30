@@ -109,7 +109,7 @@
       "guarantees": [
         "Every function of docs/everyday-api.md is here, in snake_case (parse_iso, format_iso, fields, add, compare, days_between, posix_seconds_between, contains, overlaps, resolve, to_zone, to_offset), with the outcomes of conformance/operations/everyday.json.",
         "Policies are JSON ({\"monthEnd\": ...}, {\"gap\": ..., \"overlap\": ...}); rules are a Rules value.",
-        "Results follow the result envelope of src/.dev/contracts.json."
+        "Results follow the result envelope recorded as implementations/rust/src#contracts/result-envelope."
       ],
       "compatibility": "Kept unchanged in behaviour since 0.2 (README, The JSON layer); part of the crate's 0.x API.",
       "definition": "implementations/rust/src/lib.rs",

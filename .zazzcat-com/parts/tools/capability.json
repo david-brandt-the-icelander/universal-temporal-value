@@ -1,7 +1,7 @@
 {
   "kind": "capability",
   "title": "Tool capabilities",
-  "description": "What the repository's tooling can do for a contributor and for CI.",
+  "description": "What the repository's tooling can do for a contributor and for the CI pipeline.",
   "sources": [
     {
       "path": "tools/validate.py",
@@ -21,6 +21,10 @@
         {
           "path": "tools/validate.py",
           "symbol": "main"
+        },
+        {
+          "path": ".zazzle/zizd/validate/run.sh",
+          "symbol": "run.sh"
         }
       ],
       "responsibility": "Fails when a schema is not valid Draft 2020-12, a conformance example is accepted or rejected wrongly, an embedded spec example or a fixture value breaks the schema, fixture or scenario ids repeat, or the falsehoods matrix and its scenarios disagree.",
@@ -31,7 +35,7 @@
         }
       ],
       "access": [
-        "Nothing checks: anyone with a checkout and jsonschema installed can run it; CI runs it on every push and pull request."
+        "Nothing checks: anyone with a checkout and jsonschema installed can run it. The zizd pipeline's validate step runs it (.zazzle/zizd/validate/run.sh)."
       ]
     },
     {
@@ -42,6 +46,10 @@
         {
           "path": "tools/side_by_side.py",
           "symbol": "render"
+        },
+        {
+          "path": ".zazzle/zizd/validate/run.sh",
+          "symbol": "run.sh"
         }
       ],
       "responsibility": "Lays out each of the 18 tasks in SECTIONS with the marked UTV-first test code of C#, Java, Python, TypeScript and Rust, and tells whether docs/side-by-side.md is current.",
@@ -52,7 +60,7 @@
         }
       ],
       "access": [
-        "Nothing checks: a local script; CI runs it with --check."
+        "Nothing checks: a local script. The zizd pipeline's validate step runs it with --check (.zazzle/zizd/validate/run.sh)."
       ]
     }
   ],

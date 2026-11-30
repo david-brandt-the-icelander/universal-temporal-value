@@ -16,7 +16,7 @@
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "status": "open",
       "evidenceStatus": "proposed",
@@ -50,7 +50,7 @@
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "status": "open",
       "evidenceStatus": "proposed",
@@ -87,7 +87,7 @@
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "status": "open",
       "evidenceStatus": "proposed",
@@ -120,7 +120,7 @@
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "status": "open",
       "evidenceStatus": "proposed",
@@ -150,7 +150,7 @@
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "status": "open",
       "evidenceStatus": "proposed",

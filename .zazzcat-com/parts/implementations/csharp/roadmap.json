@@ -18,7 +18,7 @@
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -36,12 +36,7 @@
           "ref": "implementations/csharp#backlog/typed-records-for-every-kind"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "A1 Is this well-formed UTV?",
-        "I4 Canonical bytes / hash / signature for storage and dedup"
-      ],
-      "x-icelander-progress": "Library 0.3 did part of M2 (the plan's note): immutable sealed records with representation equality for the everyday kinds only (CivilDate, CivilYearMonth, CivilTime, CivilDateTime, FixedOffsetDateTime, ZonedIntent, Instant, Period, PosixSeconds, ElapsedSeconds, Interval<T>), with Parse, FromJson and ToJson. Not the 26 kinds, and no RFC 8785 canonical JSON."
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** A1 Is this well-formed UTV?; I4 Canonical bytes / hash / signature for storage and dedup.\n\n**Progress:** Library 0.3 did part of M2 (the plan's note): immutable sealed records with representation equality for the everyday kinds only (CivilDate, CivilYearMonth, CivilTime, CivilDateTime, FixedOffsetDateTime, ZonedIntent, Instant, Period, PosixSeconds, ElapsedSeconds, Interval<T>), with Parse, FromJson and ToJson. Not the 26 kinds, and no RFC 8785 canonical JSON. A1 is answered today, for the JSON form, by UtvValidator.ValidateStructural."
     },
     {
       "id": "m3-core-civil",
@@ -60,7 +55,7 @@
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -73,16 +68,7 @@
           "symbol": "The question catalog"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "A2 Does it make sense (Feb 30? 25:00?)",
-        "B4 What day of the week / ISO week / quarter is it?",
-        "C1 Did A happen before B? (civil)",
-        "D2 How many months/days between two dates?",
-        "E1 What is A plus one month / minus a day?"
-      ],
-      "x-icelander-profile": "core-civil",
-      "x-icelander-progress": "Parts exist in the 0.2 JSON layer and the 0.3 typed layer: GregorianCivil.Validate, Calendar.Fields (ISO week, day of week), Calendar.Compare for civil values, Calendar.Add for calendar amounts and Calendar.DaysBetween. There is no Difference on calendar amounts (only days between dates), and the profile is not claimed."
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** A2 Does it make sense (Feb 30? 25:00?); B4 What day of the week / ISO week / quarter is it?; C1 Did A happen before B? (civil); D2 How many months/days between two dates?; E1 What is A plus one month / minus a day?\n\n**Progress:** Parts exist in the 0.2 JSON layer and the 0.3 typed layer: GregorianCivil.Validate, Calendar.Fields (ISO week, day of week, day of year; no quarter), Calendar.Compare for civil values, Calendar.Add for calendar amounts and Calendar.DaysBetween. There is no Difference on calendar amounts (only days between dates), and the profile is not claimed."
     },
     {
       "id": "m4-global-instant",
@@ -92,13 +78,14 @@
       "goals": [
         "Timescale registry (POSIX, UTC with leap table, TAI)",
         "Instant Compare",
-        "Elapsed Difference"
+        "Elapsed Difference",
+        "Claim the global-instant profile"
       ],
       "status": "planned",
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -111,13 +98,7 @@
           "symbol": "The question catalog"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "C1 Did A happen before B?",
-        "D1 How much time elapsed between A and B?"
-      ],
-      "x-icelander-profile": "global-instant",
-      "x-icelander-progress": "POSIX instants only today: Calendar.Compare and Calendar.PosixSecondsBetween on the unix-posix timescale. Elapsed (SI) seconds are unsupported (needs-leap-seconds)."
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** C1 Did A happen before B?; D1 How much time elapsed between A and B?\n\n**Progress:** POSIX instants only today: Calendar.Compare and Calendar.PosixSecondsBetween on the unix-posix timescale. Elapsed (SI) seconds are unsupported (needs-leap-seconds)."
     },
     {
       "id": "m5-zoned",
@@ -130,13 +111,14 @@
         "Convert instant↔civil",
         "DayBounds",
         "Truncate",
-        "Bcl adapters"
+        "Bcl adapters",
+        "Claim the zoned profile"
       ],
       "status": "planned",
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -149,16 +131,7 @@
           "symbol": "The question catalog"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "B1 Which instant(s) does this local date-time denote?",
-        "B2 What does the wall clock read at instant t in zone/place Z?",
-        "B5 When does this day start and end here?",
-        "E3 Round/truncate to the hour, day or week?",
-        "I5 Convert from/to a platform type"
-      ],
-      "x-icelander-profile": "zoned",
-      "x-icelander-progress": "Resolve and instant-to-civil conversion exist with caller-supplied rules in the demo-zones.json format, not TZif (Zones.Resolve, Zones.ToZone, Zones.ToOffset, ZonedIntent.Resolve, Instant.InZone), and .NET interop exists (Interop and the typed From…/To… methods). There is no TZif loader, DayBounds or Truncate."
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** B1 Which instant(s) does this local date-time denote?; B2 What does the wall clock read at instant t in zone/place Z?; B5 When does this day start and end here?; E3 Round/truncate to the hour, day or week?; I5 Convert from/to a platform type.\n\n**Progress:** Resolve and instant-to-civil conversion exist with caller-supplied rules in the demo-zones.json format, not TZif (Zones.Resolve, Zones.ToZone, Zones.ToOffset, ZonedIntent.Resolve, Instant.InZone), and .NET interop exists (Interop and the typed From…/To… methods). There is no TZif loader, DayBounds or Truncate."
     },
     {
       "id": "m6-intervals-and-sets",
@@ -175,7 +148,7 @@
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -188,14 +161,7 @@
           "symbol": "The question catalog"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "C2 Do these intervals overlap / meet / contain?",
-        "C3 Is X inside interval/set S?",
-        "C5 Are these the same?",
-        "F5 Union/intersection/difference of availability windows"
-      ],
-      "x-icelander-progress": "Contains and Overlaps with three-valued answers exist for start-end intervals of dates or instants (Ranges, Interval<T>). There is no Allen algebra, set operation or Equivalent."
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** C2 Do these intervals overlap / meet / contain?; C3 Is X inside interval/set S?; C5 Are these the same?; F5 Union/intersection/difference of availability windows.\n\n**Progress:** Contains and Overlaps with three-valued answers exist for start-end intervals of dates or instants (Ranges, Interval<T>). There is no Allen algebra, set operation or Equivalent."
     },
     {
       "id": "m7-recurrence",
@@ -206,13 +172,14 @@
         "RFC 5545 (+ erratum 4271) expansion",
         "Occurrence IDs",
         "Select",
-        "iCalendar adapter"
+        "iCalendar adapter",
+        "Claim the recurrence profile"
       ],
       "status": "planned",
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -225,16 +192,7 @@
           "symbol": "The question catalog"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "F1 When are the next N occurrences / those within a window?",
-        "F2 Is date X an occurrence of this schedule?",
-        "F3 Which original occurrence is this (after it was moved)?",
-        "F4 Third Wednesday, last business day, first match in a window?",
-        "I1 Parse this ISO 8601 / RFC 3339 / RFC 9557 / iCalendar text",
-        "I2 Export to those formats"
-      ],
-      "x-icelander-profile": "recurrence"
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** F1 When are the next N occurrences / those within a window?; F2 Is date X an occurrence of this schedule?; F3 Which original occurrence is this (after it was moved)?; F4 Third Wednesday, last business day, first match in a window?; I1 Parse this ISO 8601 / RFC 3339 / RFC 9557 / iCalendar text; I2 Export to those formats.\n\n**Progress:** No recurrence expansion, occurrence IDs, Select or iCalendar adapter. I1 and I2 are answered in part already: Iso.ParseIso and Iso.FormatIso read and write ISO 8601 extended format, RFC 3339 and RFC 9557 text for the everyday kinds, and TextForm reads and writes the UTV text form; iCalendar text is not handled."
     },
     {
       "id": "m8-history",
@@ -244,13 +202,14 @@
       "goals": [
         "AsOf",
         "Append",
-        "IsStale"
+        "IsStale",
+        "Claim the history profile"
       ],
       "status": "planned",
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -263,13 +222,7 @@
           "symbol": "The question catalog"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "G1 When did event E happen, according to what we knew at time K?",
-        "G2 Record a correction without losing the original",
-        "G3 Is this cached resolved answer still valid?"
-      ],
-      "x-icelander-profile": "history"
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** G1 When did event E happen, according to what we knew at time K?; G2 Record a correction without losing the original; G3 Is this cached resolved answer still valid?"
     },
     {
       "id": "m9-business-distributed",
@@ -279,13 +232,15 @@
       "goals": [
         "Business calendars",
         "Logical clocks",
-        "MatchEvents"
+        "MatchEvents",
+        "Claim the business profile",
+        "Claim the distributed profile"
       ],
       "status": "planned",
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -298,14 +253,7 @@
           "symbol": "The question catalog"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "C6 Could A have caused B?",
-        "D3 How many business days/hours between?",
-        "E2 What is the next business day / end of month / start of quarter?",
-        "F6 Does this \"3 times a day\" obligation hold for these observations?"
-      ],
-      "x-icelander-profile": "business, distributed"
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** C6 Could A have caused B?; D3 How many business days/hours between?; E2 What is the next business day / end of month / start of quarter?; F6 Does this \"3 times a day\" obligation hold for these observations?"
     },
     {
       "id": "m10-scientific",
@@ -316,13 +264,14 @@
         "Uncertainty propagation",
         "Ordinal systems",
         "Graphs",
-        "Series"
+        "Series",
+        "Claim the scientific profile"
       ],
       "status": "planned",
       "origin": {
         "kind": "document",
         "reference": "implementations/csharp/docs/engine-interface.md",
-        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into these .dev files; the file keeps the interface sketch, and git history keeps the original text."
+        "description": "The C# engine-interface design plan, written after library 0.1.0, with a note added in 0.3.0 on what 0.3 realizes. Its prose sections (design decisions, evolution table, milestones, 0.3 note) moved into this zspace; the file keeps the interface sketch, and git history keeps the original text."
       },
       "evidenceStatus": "proposed",
       "sources": [
@@ -335,17 +284,7 @@
           "symbol": "The question catalog"
         }
       ],
-      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.",
-      "x-icelander-answers": [
-        "C7 Is this set of before/after facts consistent?",
-        "H1 What are the bounds or distribution of a derived value?",
-        "H2 What is the probability that A precedes B?",
-        "J1 Values of a series within a window, by a chosen time axis",
-        "J2 Value at a time between samples",
-        "J3 Daily/hourly aggregates in a civil zone",
-        "J4 Ordering of named periods (eras, dynasties)"
-      ],
-      "x-icelander-profile": "scientific"
+      "details": "Each milestone adds a conformance profile (spec §2); anything outside the profiles a milestone claims keeps returning Unsupported. Targets are the plan's order: it gives no dates.\n\n**Answers these questions of the catalog ([docs/operations.md](docs/operations.md)):** C7 Is this set of before/after facts consistent?; H1 What are the bounds or distribution of a derived value?; H2 What is the probability that A precedes B?; J1 Values of a series within a window, by a chosen time axis; J2 Value at a time between samples; J3 Daily/hourly aggregates in a civil zone; J4 Ordering of named periods (eras, dynasties)."
     }
   ]
 }

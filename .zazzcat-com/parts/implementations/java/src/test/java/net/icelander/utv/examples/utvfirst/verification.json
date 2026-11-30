@@ -45,6 +45,11 @@
         {
           "ref": "implementations/java/src/main/java/net/icelander/utv#feature/explicit-native-interop",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks a-date, feb-30, weekday-week, add-days, month-end, days-between and compare-dates (BEGIN/END markers in CivilDateTest)."
         }
       ],
       "evidenceStatus": "source-verified"
@@ -130,6 +135,11 @@
         {
           "ref": "implementations#requirements/no-hidden-environment",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks time-of-day (CivilTimeTest), datetime-plus-hours (CivilDateTimeTest), round-trip (FixedOffsetDateTimeTest), parse-offsets (TemporalValueTest) and now (JavaTimeTest) (BEGIN/END markers in these classes)."
         }
       ],
       "evidenceStatus": "source-verified"
@@ -197,6 +207,11 @@
         {
           "ref": "conformance#contracts/demo-zone-rules",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks meeting-in-paris, dst-gap, dst-overlap and day-vs-24h (ZonedIntentTest), meeting-in-paris (InstantTest.InZone) and compare-dates (TemporalContextTest) (BEGIN/END markers in these classes)."
         }
       ],
       "evidenceStatus": "source-verified"
@@ -258,6 +273,11 @@
         {
           "ref": "implementations#requirements/no-hidden-environment",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks now, timestamps and day-vs-24h (InstantTest) (BEGIN/END markers in these classes)."
         }
       ],
       "evidenceStatus": "source-verified"
@@ -292,6 +312,11 @@
         {
           "ref": "implementations/java/src/main/java/net/icelander/utv#feature/three-valued-ranges",
           "relation": "verifies"
+        },
+        {
+          "relation": "implements",
+          "ref": "docs#requirements/side-by-side-task-markers",
+          "description": "Supplies the side-by-side tasks ranges (BEGIN/END markers in IntervalTest)."
         }
       ],
       "evidenceStatus": "source-verified"
@@ -360,7 +385,7 @@
           "path": "tools/side_by_side.py",
           "symbol": "side_by_side.py --check",
           "command": "python3 tools/side_by_side.py --check",
-          "description": "Run from the repository root; CI runs it on every push."
+          "description": "Run from the repository root. The zizd validate step (.zazzle/zizd/validate/run.sh) runs it, with tools/validate.py; it does not run mvn test."
         },
         {
           "type": "automated",

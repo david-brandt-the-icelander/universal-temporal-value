@@ -13,7 +13,9 @@
           "symbol": "Wire identifiers"
         }
       ],
-      "x-icelander-notConfusedWith": "The specification's full version 1.0.0: the patch number never appears on the wire."
+      "notToBeConfusedWith": [
+        "The specification's full version 1.0.0: the patch number never appears on the wire."
+      ]
     },
     {
       "id": "kind",
@@ -38,7 +40,9 @@
           "symbol": "§4 Civil dates, calendar fields and time of day"
         }
       ],
-      "x-icelander-notConfusedWith": "An instant: a civil value need not name a single point on the timeline."
+      "notToBeConfusedWith": [
+        "An instant: a civil value need not name a single point on the timeline."
+      ]
     },
     {
       "id": "instant",
@@ -51,7 +55,9 @@
           "symbol": "§3 Temporal domains and reference systems"
         }
       ],
-      "x-icelander-notConfusedWith": "A civil date-time with an offset, which is still a civil value with a fixed-offset zone."
+      "notToBeConfusedWith": [
+        "A civil date-time with an offset, which is still a civil value with a fixed-offset zone."
+      ]
     },
     {
       "id": "zone-intent",
@@ -64,7 +70,9 @@
           "symbol": "§4 Named zone, offset, geographical intent"
         }
       ],
-      "x-icelander-notConfusedWith": "The zone itself: the same zone can be followed by identifier or by the law of a location."
+      "notToBeConfusedWith": [
+        "The zone itself: the same zone can be followed by identifier or by the law of a location."
+      ]
     },
     {
       "id": "floating",
@@ -81,7 +89,9 @@
           "symbol": "Canonical shapes"
         }
       ],
-      "x-icelander-notConfusedWith": "A value in UTC or in the host's zone."
+      "notToBeConfusedWith": [
+        "A value in UTC or in the host's zone."
+      ]
     },
     {
       "id": "resolution-policy",
@@ -94,7 +104,9 @@
           "symbol": "§4 Local-time resolution"
         }
       ],
-      "x-icelander-notConfusedWith": "The default: reject is recommended where one exact instant is required, and does not make the civil input invalid."
+      "notToBeConfusedWith": [
+        "The default: reject is recommended where one exact instant is required, and does not make the civil input invalid."
+      ]
     },
     {
       "id": "elapsed-amount",
@@ -107,7 +119,9 @@
           "symbol": "§5 Exact elapsed time, calendar period and non-standard duration"
         }
       ],
-      "x-icelander-notConfusedWith": "A calendar amount (P1D, P1M), whose length depends on the calendar, the zone and the day boundary; and POSIX seconds, which are not SI seconds across a leap second."
+      "notToBeConfusedWith": [
+        "A calendar amount (P1D, P1M), whose length depends on the calendar, the zone and the day boundary; and POSIX seconds, which are not SI seconds across a leap second."
+      ]
     },
     {
       "id": "calendar-amount",
@@ -120,7 +134,9 @@
           "symbol": "§5 Exact elapsed time, calendar period and non-standard duration"
         }
       ],
-      "x-icelander-notConfusedWith": "An elapsed amount: one calendar day is not necessarily 86,400 SI seconds."
+      "notToBeConfusedWith": [
+        "An elapsed amount: one calendar day is not necessarily 86,400 SI seconds."
+      ]
     },
     {
       "id": "status-none",
@@ -133,7 +149,9 @@
           "symbol": "Status invariants"
         }
       ],
-      "x-icelander-notConfusedWith": "invalid: none is a truthful answer to a meaningful question, not an error."
+      "notToBeConfusedWith": [
+        "invalid: none is a truthful answer to a meaningful question, not an error."
+      ]
     },
     {
       "id": "status-multiple",
@@ -146,7 +164,9 @@
           "symbol": "Status invariants"
         }
       ],
-      "x-icelander-notConfusedWith": "An error, or a reason to pick one silently."
+      "notToBeConfusedWith": [
+        "An error, or a reason to pick one silently."
+      ]
     },
     {
       "id": "status-indeterminate",
@@ -159,7 +179,9 @@
           "symbol": "Status invariants"
         }
       ],
-      "x-icelander-notConfusedWith": "unsupported, which means this engine lacks the capability or the rules."
+      "notToBeConfusedWith": [
+        "unsupported, which means this engine lacks the capability or the rules."
+      ]
     },
     {
       "id": "status-unsupported",
@@ -176,7 +198,9 @@
           "symbol": "Reader rules"
         }
       ],
-      "x-icelander-notConfusedWith": "invalid (the input contradicts itself) and indeterminate (nobody could know)."
+      "notToBeConfusedWith": [
+        "invalid (the input contradicts itself) and indeterminate (nobody could know)."
+      ]
     },
     {
       "id": "manifest",
@@ -193,7 +217,9 @@
           "symbol": "16. Signature/reproducibility require immutable content, not a version name"
         }
       ],
-      "x-icelander-notConfusedWith": "A version label: reproducibility needs immutable content, not a name."
+      "notToBeConfusedWith": [
+        "A version label: reproducibility needs immutable content, not a name."
+      ]
     },
     {
       "id": "conformance-profile",
@@ -206,7 +232,9 @@
           "symbol": "§2 Serialization and profiles"
         }
       ],
-      "x-icelander-notConfusedWith": "The profile families of §27 (OI-09)."
+      "notToBeConfusedWith": [
+        "The profile families of §27 (OI-09)."
+      ]
     },
     {
       "id": "fail-closed",
@@ -235,7 +263,9 @@
           "symbol": "Conversion loss"
         }
       ],
-      "x-icelander-notConfusedWith": "Adapter fidelity levels in STANDARDS-MATRIX.md, a separate vocabulary (OI-07)."
+      "notToBeConfusedWith": [
+        "Adapter fidelity levels in STANDARDS-MATRIX.md, a separate vocabulary (OI-07)."
+      ]
     }
   ]
 }

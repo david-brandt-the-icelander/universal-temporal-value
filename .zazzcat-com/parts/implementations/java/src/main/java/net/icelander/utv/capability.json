@@ -55,7 +55,7 @@
         },
         {
           "path": "implementations/java/src/main/java/net/icelander/utv/CivilDate.java",
-          "symbol": "CivilDate.constrained"
+          "symbol": "CivilDate.addYears"
         },
         {
           "path": "implementations/java/src/main/java/net/icelander/utv/CivilDate.java",

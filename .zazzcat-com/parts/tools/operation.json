@@ -1,7 +1,7 @@
 {
   "kind": "operation",
   "title": "Tool commands",
-  "description": "The commands a contributor or CI runs from the repository root.",
+  "description": "The commands a contributor, or the CI pipeline's validate step, runs.",
   "sources": [
     {
       "path": "tools/validate.py",
@@ -16,7 +16,7 @@
     {
       "id": "validate-structure",
       "name": "Check the specification material",
-      "description": "Runs the eight structural checks in order and prints ok or FAIL for each.",
+      "description": "Runs the six groups of structural checks in order (schemas, conformance examples, embedded spec examples, scenarios, everyday fixtures, text-form fixtures) and prints ok or FAIL for each check.",
       "sources": [
         {
           "path": "tools/validate.py",
@@ -32,7 +32,7 @@
         "symbol": "main"
       },
       "action": "query",
-      "transport": "command line: python3 tools/validate.py, from the repository root",
+      "transport": "command line: python3 tools/validate.py (the script finds the repository root from its own location, so any working directory will do)",
       "authorization": "None: a local script.",
       "result": "Exit code 0 and \"All structural checks passed.\", or exit code 1 with the number of failures; each failure is printed as it is found.",
       "failures": [

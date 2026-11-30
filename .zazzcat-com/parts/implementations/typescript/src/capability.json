@@ -92,7 +92,8 @@
       ],
       "access": [
         "Nothing checks: it is an in-process library, and any code that imports @utv/core may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "zone-resolution",
@@ -161,7 +162,8 @@
       ],
       "access": [
         "Nothing checks: it is an in-process library. The caller chooses the rule file; the library reads only that file."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "exact-instants-and-amounts",
@@ -222,7 +224,8 @@
       ],
       "access": [
         "Nothing checks: it is an in-process library, and any code that imports @utv/core may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "ordering-and-ranges",
@@ -275,7 +278,8 @@
       ],
       "access": [
         "Nothing checks: it is an in-process library, and any code that imports @utv/core may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "text-form",
@@ -324,7 +328,8 @@
       ],
       "access": [
         "Nothing checks: it is an in-process library, and any code that imports @utv/core may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "native-interop",
@@ -373,7 +378,8 @@
       ],
       "access": [
         "Nothing checks: it is an in-process library, and any code that imports @utv/core may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "utv-json-validation",
@@ -422,7 +428,8 @@
       ],
       "access": [
         "Nothing checks: it is an in-process library, and any code that imports @utv/core may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     }
   ],
   "relatedViews": [

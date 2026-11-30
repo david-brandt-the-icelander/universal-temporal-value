@@ -19,7 +19,7 @@
         "multiple lists its candidates in ascending order.",
         "Candidates are UTV values, or plain JSON for answers that are a string, number or object (formatIso, compare, fields, daysBetween, contains, overlaps).",
         "Diagnostic paths are RFC 6901 JSON Pointers into the input; codes follow the shared table of docs/library-api.md §5, plus the 0.1 structural codes and offset-not-known.",
-        "manifest is always empty, assumptions always empty and loss always lossless (see decisions.json, empty-manifest)."
+        "manifest is always empty, assumptions always empty and loss always lossless (decision empty-manifest of this folder)."
       ],
       "compatibility": "Follows spec/RESULT-CONTRACT.md for the wire form; the operation names extend its list (OI-17). Diagnostic codes changed from 0.2 to 0.3 to follow the shared table, as the CHANGELOG records; such changes are allowed before 1.0.0 and are listed in CHANGELOG.md.",
       "definition": "implementations/csharp/src/Utv/UtvResult.cs",
@@ -50,6 +50,11 @@
         {
           "ref": "implementations/csharp/tests/Utv.Tests#verification/result-envelope",
           "relation": "verified-by"
+        },
+        {
+          "relation": "relates-to",
+          "ref": "implementations/csharp/src/Utv#decisions/empty-manifest",
+          "description": "Why the manifest, assumptions and loss report are always empty."
         }
       ]
     }

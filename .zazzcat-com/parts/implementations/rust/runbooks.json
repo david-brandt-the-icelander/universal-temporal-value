@@ -7,7 +7,7 @@
       "title": "Build and test the crate",
       "summary": "Run every test of the Rust library, including both example suites, from a checkout of the repository.",
       "purpose": "setup",
-      "when": "Before and after changing anything in implementations/rust.",
+      "when": "Before and after changing anything in implementations/rust. No pipeline runs these tests: the repository's CI step (.zazzle/zizd/validate) runs only tools/validate.py and tools/side_by_side.py --check.",
       "steps": [
         "Install a stable Rust toolchain with Cargo. Cargo.toml asks only for edition 2021 and declares no rust-version (see the backlog item declare-rust-version).",
         "Work in a checkout of the whole repository: the crate compiles in ../../schema/utv-1.0.schema.json, and the tests read ../../conformance/ relative to CARGO_MANIFEST_DIR.",
@@ -30,6 +30,10 @@
         {
           "path": "implementations/rust/Cargo.toml",
           "symbol": "dev-dependencies"
+        },
+        {
+          "path": ".zazzle/zizd/validate/run.sh",
+          "symbol": "tools/validate.py, tools/side_by_side.py --check"
         }
       ]
     },

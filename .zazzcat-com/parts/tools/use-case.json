@@ -159,7 +159,7 @@
     {
       "id": "update-the-side-by-side-page",
       "name": "Update the side-by-side page after changing an example",
-      "description": "A contributor who changed a UTV-first example test between task markers regenerates docs/side-by-side.md, which CI otherwise rejects.",
+      "description": "A contributor who changed a UTV-first example test between task markers regenerates docs/side-by-side.md, which the CI check (side_by_side.py --check) otherwise rejects.",
       "sources": [
         {
           "path": "tools/side_by_side.py",

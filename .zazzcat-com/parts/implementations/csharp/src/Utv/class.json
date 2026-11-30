@@ -423,7 +423,8 @@
       "sources": [
         "implementations/csharp/src/Utv/Internal/Everyday/Values.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "internal.SchemaInterpreter",
@@ -432,7 +433,8 @@
       "sources": [
         "implementations/csharp/src/Utv/Internal/SchemaInterpreter.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "typed.Gap",
@@ -441,7 +443,8 @@
       "sources": [
         "implementations/csharp/src/Utv/Typed/Enums.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "bcl.JsonElement",

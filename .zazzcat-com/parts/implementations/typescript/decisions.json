@@ -111,10 +111,10 @@
     {
       "id": "policies-as-constants-and-literals",
       "title": "Policies are const objects that are also string-union types",
-      "summary": "MonthEnd, Gap, Overlap, Truth and Ordering are frozen const objects whose values form a string-union type of the same name, so MonthEnd.Constrain and \"constrain\" both type-check.",
+      "summary": "MonthEnd, Gap, Overlap, Truth and Ordering are `as const` objects whose values form a string-union type of the same name, so MonthEnd.Constrain and \"constrain\" both type-check.",
       "status": "accepted",
       "context": "library-api §4: policies are typed in every language; Python and TypeScript may also accept the literal strings through a typed parameter. The JSON layer uses the wire strings.",
-      "decision": "Each vocabulary is `export const X = {…} as const` plus `export type X = (typeof X)[keyof typeof X]`. Weekday is a numeric enum, Monday = 1. ResolutionPolicy is an interface plus a const with Strict, AllCandidates and of.",
+      "decision": "Each vocabulary is `export const X = {…} as const` plus `export type X = (typeof X)[keyof typeof X]`; `as const` makes them read-only to the type checker, not frozen at run time. Weekday is a numeric enum, Monday = 1. ResolutionPolicy is an interface plus a const with Strict, AllCandidates (both Object.freeze'd) and of, which returns a frozen policy.",
       "rationale": "outcome.ts: \"each is also its own string-union type, so literals are accepted too\"; the values pass straight to the JSON layer.",
       "evidenceStatus": "source-verified",
       "sources": [

@@ -15,7 +15,8 @@
           "path": "implementations/python/src/utv/outcome.py",
           "symbol": "NoneOf"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "intent",
@@ -30,7 +31,8 @@
           "path": "implementations/python/src/utv/native.py",
           "symbol": "Intent"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "fold",
@@ -48,7 +50,8 @@
           "path": "implementations/python/src/utv/native.py",
           "symbol": "to_datetime"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "allow-loss",
@@ -63,7 +66,8 @@
           "path": "implementations/python/src/utv/interop.py",
           "symbol": "to_native"
         }
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     }
   ]
 }

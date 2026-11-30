@@ -51,7 +51,8 @@
         "The day doesn't exist in that month (30 February, 29 February in a common year): invalid (day-out-of-range). Constructors raise OutcomeError, a ValueError, with the status and diagnostics; try_of returns the same as an outcome.",
         "The month is outside 1–12: invalid (month-out-of-range).",
         "A field that isn't an int: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "civil-year-month-of",
@@ -78,7 +79,8 @@
       "failures": [
         "The month is outside 1–12: invalid (month-out-of-range). Constructors raise OutcomeError, a ValueError, with the status and diagnostics; try_of returns the same as an outcome.",
         "A field that isn't an int: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "civil-time-of",
@@ -111,7 +113,8 @@
         "Second 60: unsupported (leap-second); it needs a leap-second table.",
         "24:00: unsupported (end-of-day); 24 with non-zero minutes or seconds is invalid (field-out-of-range).",
         "A field that isn't an int: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "civil-date-time-of",
@@ -142,7 +145,8 @@
       "failures": [
         "Any failure of making the date or the time, with the same codes. Constructors raise OutcomeError, a ValueError, with the status and diagnostics; try_of returns the same as an outcome.",
         "CivilDateTime(date, time) given anything but a CivilDate and a CivilTime: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "at-offset",
@@ -169,7 +173,8 @@
       "failures": [
         "The offset is beyond ±18:00: OutcomeError (invalid, offset-out-of-range).",
         "The offset isn't an int: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "in-zone",
@@ -198,9 +203,10 @@
       "authorization": "None: an in-process library call.",
       "result": "A ZonedIntent with no asserted offset.",
       "failures": [
-        "The zone id isn't shaped like Area/Location: OutcomeError (invalid, syntax).",
+        "The zone id isn't shaped like an IANA zone id (segments of letters, digits, _ . + and -, separated by /, such as Europe/Paris or UTC): OutcomeError (invalid, syntax).",
         "The zone id isn't a str: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "instant-from-unix",
@@ -226,7 +232,8 @@
       "result": "The Instant, holding exact rational seconds since 1970-01-01T00:00:00Z.",
       "failures": [
         "An argument that isn't an int: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "amounts-of",
@@ -256,7 +263,8 @@
       "result": "The Period, PosixSeconds or ElapsedSeconds; negate() gives the opposite amount.",
       "failures": [
         "A component or numerator that isn't an int: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "interval-of",
@@ -289,7 +297,8 @@
         "No point at all, such as Interval.of(Bound.UNBOUNDED, Bound.UNKNOWN): unsupported (unsupported-form).",
         "A date at one end and an instant at the other: invalid (kind-mismatch).",
         "A Bound of anything but a CivilDate or an Instant: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "add-days",
@@ -317,7 +326,8 @@
       "transport": "method of CivilDate",
       "authorization": "None: an in-process library call.",
       "result": "The CivilDate n days (or weeks) later; n may be negative.",
-      "failures": []
+      "failures": [],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "add-wall-clock",
@@ -345,7 +355,8 @@
       "transport": "method of CivilDateTime",
       "authorization": "None: an in-process library call.",
       "result": "The later CivilDateTime: 23:30 + 2 hours is 01:30 the next day.",
-      "failures": []
+      "failures": [],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "add-months",
@@ -380,7 +391,8 @@
       "failures": [
         "The day is missing from the target month (31 January + 1 month): NoneOf (month-end).",
         "A policy other than CONSTRAIN in the policy form, MonthEnd.REJECT included: ValueError, because rejecting is what the call without a policy does."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "add-period",
@@ -415,7 +427,8 @@
       "failures": [
         "The day is missing after the month step and the policy is REJECT (the default): NoneOf (month-end).",
         "Hours, minutes or seconds added to a CivilDate: Invalid (kind-mismatch)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "days-until",
@@ -439,7 +452,8 @@
       "transport": "method of CivilDate",
       "authorization": "None: an in-process library call.",
       "result": "An int, negative when other is earlier.",
-      "failures": []
+      "failures": [],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "zoned-add",
@@ -467,7 +481,8 @@
       "transport": "method of ZonedIntent",
       "authorization": "None: an in-process library call.",
       "result": "A ZonedIntent with the new wall time and no asserted offset (the JSON layer reports offset-assertion-dropped, info).",
-      "failures": []
+      "failures": [],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "instant-add",
@@ -490,7 +505,8 @@
       "failures": [
         "ElapsedSeconds: Unsupported (needs-leap-seconds).",
         "Any other argument: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "instant-until",
@@ -514,7 +530,8 @@
       "transport": "method of Instant",
       "authorization": "None: an in-process library call.",
       "result": "A PosixSeconds holding an exact fraction, such as 14403/4 s.",
-      "failures": []
+      "failures": [],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "to-instant",
@@ -538,7 +555,8 @@
       "transport": "method of FixedOffsetDateTime",
       "authorization": "None: an in-process library call.",
       "result": "The Instant.",
-      "failures": []
+      "failures": [],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "instant-at-offset",
@@ -563,8 +581,10 @@
       "authorization": "None: an in-process library call.",
       "result": "A FixedOffsetDateTime, always with seconds.",
       "failures": [
-        "The offset is beyond ±18:00: OutcomeError (invalid, offset-out-of-range)."
-      ]
+        "The offset is beyond ±18:00: OutcomeError (invalid, offset-out-of-range).",
+        "The offset isn't an int: TypeError."
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "load-zone-rules",
@@ -593,9 +613,10 @@
       "authorization": "None: an in-process library call.",
       "result": "An immutable ZoneRules: the rule set's id and version, the validity window and each zone's transitions.",
       "failures": [
-        "Text that isn't JSON, a missing key or a wrong type (malformed rule bundle), transitions out of order or an offset beyond ±18:00: ValueError.",
+        "Text that isn't JSON, a missing key or a wrong type (malformed rule bundle), transitions out of order or a transition offset beyond ±18:00: ValueError.",
         "A file that can't be opened: the OSError of open()."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "make-context",
@@ -625,7 +646,8 @@
       "result": "A TemporalContext that every zone operation is given.",
       "failures": [
         "Anything but ZoneRules, such as a path: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "resolve",
@@ -660,7 +682,8 @@
         "The zone isn't in the rules: Unsupported (unknown-zone).",
         "The wall time is within a day of either end of the rules' validity window: Unsupported (outside-rule-window).",
         "ctx.resolve given anything but a ZonedIntent: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "instant-in-zone",
@@ -692,7 +715,8 @@
         "The zone isn't in the rules: Unsupported (unknown-zone).",
         "The instant is outside the rules' validity window: Unsupported (outside-rule-window).",
         "ctx.in_zone given anything but an Instant: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "context-compare",
@@ -717,7 +741,8 @@
         "A side's zone is unknown or outside the rules: Unsupported (unknown-zone, outside-rule-window).",
         "A side's asserted offset contradicts the rules: Invalid (offset-mismatch).",
         "Any other type: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "order-operators",
@@ -748,7 +773,8 @@
       "failures": [
         "The two values are of different types: TypeError (each side returns NotImplemented).",
         "ZonedIntent has no comparison operators: TypeError. Use ctx.compare."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "interval-contains",
@@ -780,7 +806,8 @@
       "transport": "method of Interval",
       "authorization": "None: an in-process library call.",
       "result": "Truth.DEFINITELY, POSSIBLY (an unknown end decides) or IMPOSSIBLE.",
-      "failures": []
+      "failures": [],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "parse",
@@ -816,7 +843,8 @@
         "Any annotation but one [Area/Location], or a [zone] after Z or -00:00: Unsupported (unsupported-annotation).",
         "Interval ends reversed: Invalid (reversed-interval); ends of different kinds or forms: Invalid (kind-mismatch).",
         "T.parse given text of another type: Invalid (kind-mismatch)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "from-json",
@@ -850,7 +878,8 @@
         "T.from_json given another kind or form: Invalid (kind-mismatch).",
         "A valid value no typed value holds exactly (a zoned date, a resolutionPolicy, provenance, a recurrence): Unsupported (unsupported-operand); the JSON layer still handles it.",
         "Another well-formed utv/ version: Unsupported (unsupported-version)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "from-native",
@@ -876,12 +905,13 @@
       "result": "Unique(value): a CivilDate, CivilTime, CivilDateTime, Instant, FixedOffsetDateTime, ZonedIntent (with the offset of the datetime's fold asserted), PosixSeconds or Period.",
       "failures": [
         "A naive datetime asked for an INSTANT, OFFSET or ZONED: Unsupported (local-zone).",
-        "A datetime with a fixed timezone and no intent, a timedelta with no intent, or an unknown intent: Invalid (intent-required).",
+        "A datetime with a fixed timezone and no intent, a timedelta with no intent, an intent that doesn't fit the value (PERIOD for a datetime, INSTANT for a timedelta), or an unknown intent: Invalid (intent-required).",
         "ZoneInfo(\"localtime\"), a file key, or a tzinfo class that is neither timezone nor ZoneInfo: Unsupported (local-zone).",
         "A ZoneInfo wall time in a gap asked for an INSTANT or OFFSET: NoneOf (gap).",
         "A time of day with a tzinfo, a fixed timezone asked for ZONED, a sub-second UTC offset, or a PERIOD with microseconds: Unsupported (unsupported-operand).",
         "Anything but a date, time, datetime or timedelta: TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "to-native",
@@ -912,7 +942,8 @@
         "tz that isn't a ZoneInfo for the same zone id, or a tz for a floating or fixed-offset value: Unsupported (unsupported-operand).",
         "A wall time the tz says doesn't exist: NoneOf (gap); an asserted offset the tz doesn't have there: Invalid (offset-mismatch).",
         "A Period, ElapsedSeconds, CivilYearMonth or Interval: Unsupported (unsupported-operand)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "build",
@@ -939,7 +970,8 @@
       "failures": [
         "A field of the wrong Python type: TypeError.",
         "interval with no point and no domain=: ValueError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "parse-iso",
@@ -966,7 +998,8 @@
         "Week dates, ordinal dates, basic format: unsupported (unsupported-form).",
         "Second 60: unsupported (leap-second); 24:00: unsupported (end-of-day).",
         "Critical or other annotations, more than one, or a [zone] after Z or -00:00: unsupported (unsupported-annotation)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "format-iso",
@@ -990,7 +1023,8 @@
         "A kind other than civil or instant: unsupported (unsupported-operand).",
         "A zoned date, an offset that isn't whole minutes, or an instant fraction needing more than 9 digits: unsupported (no-text-form).",
         "An invalid or malformed value: invalid, with its code."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "parse-text",
@@ -1016,7 +1050,8 @@
         "Decimal period components, EDTF qualifiers or unspecified digits, an interval with no point: unsupported (unsupported-form).",
         "Reversed ends: invalid (reversed-interval); ends of different kinds or forms: invalid (kind-mismatch).",
         "Any failure of parse_iso for a point."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "format-text",
@@ -1039,7 +1074,8 @@
       "failures": [
         "A period with mixed signs, components other than whole Y/M/W/D/H/M/S, a start-amount or amount-end interval, a reversed interval, second counts, and every other kind: unsupported (no-text-form).",
         "Any failure of format_iso for a point."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "fields",
@@ -1064,7 +1100,8 @@
         "A non-Gregorian calendar: unsupported (unsupported-calendar).",
         "A date that doesn't exist: invalid (day-out-of-range).",
         "Malformed input: invalid (malformed-value)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "add-json",
@@ -1098,7 +1135,8 @@
         "SI seconds on an instant: unsupported (needs-leap-seconds).",
         "A time of day, other kinds, fractional or unknown components: unsupported (unsupported-operand).",
         "A monthEnd policy other than reject or constrain: unsupported (unsupported-policy)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "compare-json",
@@ -1121,7 +1159,8 @@
       "failures": [
         "A value with a named zone: unsupported (needs-zone-rules): resolve first.",
         "Different kinds or forms, or a floating value against one with an offset: unsupported (unsupported-operand)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "days-between",
@@ -1144,7 +1183,8 @@
       "failures": [
         "Dates in different zones, or one zoned and one not: unsupported (different-zones).",
         "A form other than date: unsupported (unsupported-operand)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "posix-seconds-between",
@@ -1166,7 +1206,8 @@
       "result": "A unique Result whose candidate is a clock-ticks amount with a reduced rational.",
       "failures": [
         "Anything but a tick-based unix-posix instant: unsupported (unsupported-operand)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "contains-json",
@@ -1194,7 +1235,8 @@
         "A first argument that isn't an interval: invalid (kind-mismatch).",
         "Mixed domains, another domain, non-date civil points, or an interval that isn't start-end: unsupported (unsupported-operand).",
         "Dates in different zones: unsupported (different-zones)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "resolve-json",
@@ -1222,7 +1264,8 @@
         "An asserted offset that matches no candidate: invalid (offset-mismatch).",
         "A gap: none (gap) unless shift-forward-by-gap; an overlap: multiple (ambiguous under reject).",
         "A malformed rule bundle: invalid (malformed-value)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "to-zone-json",
@@ -1249,7 +1292,8 @@
       "failures": [
         "A zone not in the bundle: unsupported (unknown-zone); an instant outside validFrom ≤ t < validUntil: unsupported (outside-rule-window).",
         "to_offset with an offset beyond ±18:00: invalid (offset-out-of-range); one that isn't an int: invalid (malformed-value)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "validate-structural",
@@ -1279,7 +1323,8 @@
         "Another well-formed version identifier, such as utv/1.1 or utv/2.0: unsupported (unsupported-version).",
         "Any other schema identifier, such as utv/4: invalid (unknown-schema).",
         "An unknown kind: invalid (unknown-kind); an unknown property: invalid (unknown-property); other schema violations: invalid with the keyword's code."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "validate-gregorian-date",
@@ -1304,7 +1349,8 @@
         "A kind other than civil: unsupported (unsupported-kind).",
         "Another calendar: unsupported (unsupported-calendar).",
         "Month outside 1–12: invalid (month-out-of-range); day outside the month: invalid (day-out-of-range)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "native-from",
@@ -1330,7 +1376,8 @@
       "result": "A unique Result, operation convert, with the UTV value; an ambiguous ZoneInfo wall time adds ambiguous (info), and a ZONED wall time in a gap is kept without an asserted offset with a gap warning.",
       "failures": [
         "As from_native: local-zone, intent-required, gap, unsupported-operand, TypeError."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "native-to",
@@ -1357,7 +1404,8 @@
       "failures": [
         "As to_native: out-of-native-range, needs-zone-rules, unsupported-operand, gap, offset-mismatch.",
         "A calendar period to timedelta: unsupported (unsupported-operand)."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     }
   ],
   "relatedViews": [

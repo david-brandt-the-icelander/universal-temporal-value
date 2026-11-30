@@ -212,6 +212,12 @@
       "description": "Day numbers and exact seconds."
     },
     {
+      "from": "model",
+      "to": "iso",
+      "kind": "depends-on",
+      "description": "year_month_text writes the year with iso::fmt_year."
+    },
+    {
       "from": "build",
       "to": "model",
       "kind": "depends-on",
@@ -288,6 +294,12 @@
       "to": "typed",
       "kind": "depends-on",
       "description": "Rules::load returns typed Diagnostics."
+    },
+    {
+      "from": "zones",
+      "to": "iso",
+      "kind": "depends-on",
+      "description": "format_iso writes the wall time in gap and overlap messages."
     },
     {
       "from": "typed",

@@ -76,7 +76,8 @@
       ],
       "access": [
         "Nothing checks: utv is a library imported into the caller's own process, and any code that imports it may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "zone-resolution",
@@ -141,7 +142,8 @@
       ],
       "access": [
         "Nothing checks: utv is a library imported into the caller's own process, and any code that imports it may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "exact-timeline",
@@ -181,12 +183,17 @@
         },
         {
           "path": "implementations/python/src/utv/build.py",
-          "symbol": "date"
+          "symbol": "instant"
+        },
+        {
+          "path": "implementations/python/src/utv/build.py",
+          "symbol": "posix_seconds"
         }
       ],
       "access": [
         "Nothing checks: utv is a library imported into the caller's own process, and any code that imports it may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "ordering",
@@ -219,7 +226,8 @@
       ],
       "access": [
         "Nothing checks: utv is a library imported into the caller's own process, and any code that imports it may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "ranges",
@@ -252,7 +260,8 @@
       ],
       "access": [
         "Nothing checks: utv is a library imported into the caller's own process, and any code that imports it may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "text-form",
@@ -293,7 +302,8 @@
       ],
       "access": [
         "Nothing checks: utv is a library imported into the caller's own process, and any code that imports it may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "utv-json-validation",
@@ -326,7 +336,8 @@
       ],
       "access": [
         "Nothing checks: utv is a library imported into the caller's own process, and any code that imports it may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     },
     {
       "id": "native-interop",
@@ -363,7 +374,8 @@
       ],
       "access": [
         "Nothing checks: utv is a library imported into the caller's own process, and any code that imports it may call it."
-      ]
+      ],
+      "evidenceStatus": "source-verified"
     }
   ],
   "relatedViews": [
