@@ -1,0 +1,516 @@
+{
+  "kind": "verification",
+  "title": "Library test verification",
+  "entities": [
+    {
+      "id": "structural-examples",
+      "title": "Structural examples",
+      "summary": "Every value of conformance/examples/valid.json is valid and every value of invalid-structural.json is invalid, with the cause reported.",
+      "subject": [
+        {
+          "ref": "conformance#contracts/structural-examples"
+        }
+      ],
+      "criteria": [
+        "Every valid example validates as valid",
+        "Every invalid-structural example validates as invalid",
+        "Chosen invalid examples report the expected code at the expected path",
+        "The fixture files are not empty"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/ConformanceTests.cs",
+          "symbol": "ConformanceTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "conformance#contracts/structural-examples",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#feature/fail-closed-json",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations#requirements/shared-conformance-material",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "envelope-and-strict-json",
+      "title": "Envelope, versions and strict JSON",
+      "summary": "The version identifier, the envelope, duplicate keys at every depth, malformed JSON and nesting limits.",
+      "subject": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/fail-closed-json"
+        }
+      ],
+      "criteria": [
+        "Other well-formed versions are unsupported, and that is reported before unknown vocabulary",
+        "Malformed or missing versions are invalid",
+        "Unknown top-level properties and kinds outside the core are invalid",
+        "Duplicate keys are invalid at every depth, with their JSON Pointer",
+        "Malformed JSON and excessive nesting are invalid, not a crash",
+        "integer follows JSON Schema semantics; nested values carry the same version"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/EnvelopeTests.cs",
+          "symbol": "EnvelopeTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/fail-closed-json",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations#requirements/fail-closed",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Internal#decisions/own-duplicate-key-detection",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "schema-interpreter",
+      "title": "Embedded schema and its interpreter",
+      "summary": "The embedded schema is the repository file, the interpreter knows every keyword it uses, and dispatch on kind matches the schema's oneOf.",
+      "subject": [
+        {
+          "ref": "implementations/csharp/src/Utv/Internal#decisions/own-schema-interpreter"
+        }
+      ],
+      "criteria": [
+        "The embedded schema equals schema/utv-1.0.schema.json",
+        "The interpreter loads the schema and knows every keyword",
+        "Value dispatch is equivalent to the schema's oneOf",
+        "The core kinds are the 26",
+        "Patterns follow ECMAScript anchoring"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/SchemaTests.cs",
+          "symbol": "SchemaTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "implementations/csharp/src/Utv/Internal#decisions/own-schema-interpreter",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Internal#decisions/dispatch-on-kind",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#decisions/schema-linked-not-copied",
+          "relation": "verifies"
+        },
+        {
+          "ref": "schema#contracts/utv-1-0-schema",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "everyday-fixtures",
+      "title": "Everyday fixtures",
+      "summary": "Every fixture of conformance/operations/everyday.json holds, status, candidates and expected diagnostic codes included.",
+      "subject": [
+        {
+          "ref": "conformance#contracts/everyday-fixtures"
+        }
+      ],
+      "criteria": [
+        "Each fixture is its own test, named by its id",
+        "One more test reports all failures at once",
+        "Every fixture carries diagnostic codes, and the runner checks them",
+        "Expected values are structurally valid",
+        "JSON comparison ignores key order only"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/EverydayFixtureTests.cs",
+          "symbol": "EverydayFixtureTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "conformance#contracts/everyday-fixtures",
+          "relation": "verifies"
+        },
+        {
+          "ref": "conformance#contracts/demo-zone-rules",
+          "relation": "verifies",
+          "description": "The fixtures' rule bundles are read from the paths the fixture file names."
+        },
+        {
+          "ref": "docs#requirements/library-test-obligations",
+          "relation": "verifies"
+        },
+        {
+          "ref": "docs#contracts/everyday-api",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "text-form-fixtures",
+      "title": "Text-form fixtures",
+      "summary": "Every fixture of conformance/operations/text-form.json holds through TextForm.Parse and TextForm.Format.",
+      "subject": [
+        {
+          "ref": "conformance#contracts/text-form-fixtures"
+        }
+      ],
+      "criteria": [
+        "Each fixture is its own test",
+        "One more test reports all failures at once"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/TextFormFixtureTests.cs",
+          "symbol": "TextFormFixtureTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "conformance#contracts/text-form-fixtures",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#feature/lossless-text-form",
+          "relation": "verifies"
+        },
+        {
+          "ref": "docs#requirements/library-test-obligations",
+          "relation": "verifies"
+        },
+        {
+          "ref": "docs#contracts/text-form",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "typed-layer",
+      "title": "Typed layer",
+      "summary": "At least one test per row of library-api §2, round trips through text and JSON, constructors, outcomes, policies, the context and interop.",
+      "subject": [
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/valid-by-construction"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/outcomes-only-for-partial-operations"
+        }
+      ],
+      "criteria": [
+        "ToString round-trips through Parse; FromJson(ToJson(v)) equals v",
+        "Constructors reject invalid values; intervals are valid by construction",
+        "Parse never throws and checks the type; FromJson rejects wrong kinds and values no type holds",
+        "Equality is representation equality; the debugger display shows type and text",
+        "Each type's total and partial operations behave as library-api §2 says",
+        "Policy overloads take only Constrain",
+        "Gaps, overlaps and zoned comparison",
+        "Outcome helpers never pick silently; outcomes bridge to the JSON layer",
+        "There is no default context; rules load from a path"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/TypedApiTests.cs",
+          "symbol": "TypedApiTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/valid-by-construction",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/outcomes-only-for-partial-operations",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/helpers-never-pick-silently",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/total-overloads-take-constrain-only",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/zoned-order-needs-a-context",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/representation-equality",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv/Typed#feature/text-from-tostring",
+          "relation": "verifies"
+        },
+        {
+          "ref": "docs#requirements/library-test-obligations",
+          "relation": "verifies"
+        },
+        {
+          "ref": "docs#contracts/library-api",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "interop",
+      "title": ".NET interop",
+      "summary": "Conversions to and from DateOnly, TimeOnly, DateTime, DateTimeOffset and TimeSpan: intent, refusal of Kind Local, loss and range.",
+      "subject": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/native-intent-required"
+        }
+      ],
+      "criteria": [
+        "DateOnly and TimeOnly round-trip, sub-second ticks included",
+        "Kind Unspecified is floating, Kind Utc an instant, Kind Local refused",
+        "DateTimeOffset intent is explicit",
+        "A zoned value to DateTimeOffset reports loss",
+        "Years, sub-tick precision and instants outside .NET are unsupported",
+        "TimeSpan is POSIX seconds"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/InteropTests.cs",
+          "symbol": "InteropTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/native-intent-required",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations#requirements/no-silent-conversions",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "result-envelope",
+      "title": "Result envelope",
+      "summary": "Status wire strings, the utv-result/1.0 JSON, cloned candidates and status invariants.",
+      "subject": [
+        {
+          "ref": "implementations/csharp/src/Utv#contracts/result-envelope"
+        }
+      ],
+      "criteria": [
+        "Every status has its wire string",
+        "ToJson emits the result envelope's members in order",
+        "Candidates are cloned and serialized",
+        "none with candidates and unique without exactly one are refused",
+        "Diagnostic is a value record"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/ResultTests.cs",
+          "symbol": "ResultTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "implementations/csharp/src/Utv#contracts/result-envelope",
+          "relation": "verifies"
+        },
+        {
+          "ref": "spec#contracts/utv-result-1-0",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "gregorian-civil",
+      "title": "Gregorian date validation",
+      "summary": "The leap rule, days in month, impossible but well-formed dates, partial forms, other calendars and kinds.",
+      "subject": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/separate-validity-checks"
+        }
+      ],
+      "criteria": [
+        "The leap rule and DaysInMonth",
+        "Impossible dates are structurally valid and semantically invalid",
+        "Partial and other forms are judged on the fields they have",
+        "Other calendars and kinds are unsupported",
+        "The structural result comes first",
+        "The civil examples with Gregorian dates are valid"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/GregorianCivilTests.cs",
+          "symbol": "GregorianCivilTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/separate-validity-checks",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations#requirements/separate-validity-checks",
+          "relation": "verifies"
+        }
+      ]
+    },
+    {
+      "id": "no-hidden-environment",
+      "title": "No clock, host zone or culture",
+      "summary": "Output does not change with the current culture, and the library source reads no clock, host zone or culture.",
+      "subject": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/no-hidden-environment"
+        }
+      ],
+      "criteria": [
+        "Validation output is the same under the invariant culture and under one with another negative sign and grouping",
+        "Everyday operations do not depend on the current culture",
+        "No library source line reads DateTime.Now, UtcNow, Today, TimeZoneInfo.Local, FindSystemTimeZoneById, ConvertTime, CurrentCulture, CurrentUICulture, Stopwatch, Environment.TickCount or TimeProvider"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/CultureIndependenceTests.cs",
+          "symbol": "CultureIndependenceTests.OutputDoesNotDependOnTheCurrentCulture",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        },
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/EverydayApiTests.cs",
+          "symbol": "EverydayApiTests.OperationsDoNotDependOnTheCurrentCulture",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        },
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/EverydayApiTests.cs",
+          "symbol": "EverydayApiTests.LibraryNeverReadsClockZoneOrCulture",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/no-hidden-environment",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations#requirements/no-hidden-environment",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#decisions/culture-rules-are-errors",
+          "relation": "verifies"
+        }
+      ],
+      "details": "The culture tests change the current culture on purpose and restore it afterwards; the outcome cannot depend on the host's own culture, because both runs set it explicitly."
+    },
+    {
+      "id": "everyday-api",
+      "title": "JSON-layer operations",
+      "summary": "Builders, parse and format edge cases, add, resolve with policies and offset assertions, zone rules, policy wire strings, ranges and zone agreement.",
+      "subject": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/month-end-returns-none"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#feature/dst-gap-and-overlap"
+        }
+      ],
+      "criteria": [
+        "Builders produce structurally valid values and throw only for misuse",
+        "InZone replaces an offset and its assertion",
+        "Result accessors",
+        "Parse edge cases; format inverts parse and refuses what has no text",
+        "add carries the zone and drops the offset assertion; wall-clock arithmetic",
+        "resolve checks an offset assertion; resolve policies",
+        "The zone-rule loader",
+        "Policy wire strings",
+        "Ranges edge cases; dates must agree on their zone"
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/csharp/tests/Utv.Tests/EverydayApiTests.cs",
+          "symbol": "EverydayApiTests",
+          "command": "dotnet test",
+          "description": "Run from implementations/csharp. The test project reads the shared material from the repository root, resolved relative to the project at build time (assembly metadata UtvRepositoryRoot)."
+        }
+      ],
+      "evidenceStatus": "source-verified",
+      "relationships": [
+        {
+          "ref": "implementations/csharp/src/Utv#feature/month-end-returns-none",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#feature/dst-gap-and-overlap",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#feature/rules-never-extrapolated",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#feature/three-valued-ranges",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/csharp/src/Utv#feature/lossless-text-form",
+          "relation": "verifies"
+        }
+      ]
+    }
+  ]
+}

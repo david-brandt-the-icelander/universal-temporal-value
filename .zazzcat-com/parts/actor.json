@@ -1,0 +1,158 @@
+{
+  "kind": "actor",
+  "title": "Actors",
+  "description": "The people and outside systems this system is for.",
+  "sources": [
+    {
+      "path": ".#actor/application-developer",
+      "symbol": "Application developer"
+    },
+    {
+      "path": "AGENTS.md",
+      "symbol": "AGENTS.md"
+    },
+    {
+      "path": "README.md",
+      "symbol": "Contributing"
+    },
+    {
+      "path": "implementations/README.md",
+      "symbol": "README.md"
+    },
+    {
+      "path": "tools/validate.py",
+      "symbol": "main"
+    },
+    {
+      "path": "tools/side_by_side.py",
+      "symbol": "main"
+    },
+    {
+      "path": ".github/workflows/validate.yml",
+      "symbol": "on"
+    }
+  ],
+  "entities": [
+    {
+      "id": "application-developer",
+      "name": "Application developer",
+      "description": "Person in a role.",
+      "sources": [
+        {
+          "path": ".#actor/application-developer",
+          "symbol": "Application developer"
+        }
+      ],
+      "actorKind": "person",
+      "goals": [
+        "The same seven goals in every language, under the same IDs in each library's use cases:",
+        "To make a date from fields or text, and learn why it cannot exist (`create-a-date`).",
+        "To add months to a date without a missing day being filled in silently (`add-months`).",
+        "To turn a wall time in a named zone into an instant, and be told when it falls in a gap or an overlap (`resolve-a-zoned-time`).",
+        "To order two values, and be told when the order depends on zone rules or is ambiguous (`compare-values`).",
+        "To bring their language's own date/time values in and out, without the host's zone being used (`convert-native`).",
+        "To read and write values as text (`read-and-write-text`).",
+        "To check UTV JSON they receive and read it into typed values (`validate-utv-json`).",
+        "Where each library serves them:",
+        "| Library | Use cases |",
+        "|---|---|",
+        "| C# | [`implementations/csharp/src/Utv#use-case`](implementations/csharp/src/Utv#use-case) |",
+        "| Java | [`implementations/java/src/main/java/net/icelander/utv#use-case`](implementations/java/src/main/java/net/icelander/utv#use-case) |",
+        "| Python | [`implementations/python/src/utv#use-case`](implementations/python/src/utv#use-case) |",
+        "| Rust | [`src/typed`](implementations/rust/src/typed#use-case) (`create-a-date`, `add-months`, `resolve-a-zoned-time`, `compare-values`), [`src`](implementations/rust/src#use-case) (`read-and-write-text`, `validate-utv-json`), [`src/interop`](implementations/rust/src/interop#use-case) (`convert-native`) |",
+        "| TypeScript | [`implementations/typescript/src#use-case`](implementations/typescript/src#use-case) |",
+        "[`docs/side-by-side.md`](../docs/side-by-side.md) shows the everyday tasks behind these goals in all five languages."
+      ],
+      "details": "Evidence: the public entrypoints of the five libraries, which are all an application developer meets:",
+      "reach": [
+        "In-process, as a library in their own application: the .NET package `Utv` (namespace `Utv`, .NET 8), the Maven artifact `net.icelander.utv:utv-core` (package `net.icelander.utv`, Java 21), the Python package `utv` (Python 3.10 or later), the Cargo crate `utv` (optional feature `chrono`) or the npm package `@utv/core` (an ES module for Node.js). Within this repository each is built from its folder; nothing in the repository shows any of them published to a package registry. Zone rules are a file they load and pass in explicitly, and \"now\" is a clock reading they take themselves and hand to the library."
+      ],
+      "notToBeConfusedWith": [
+        "The [Contributor](.#actor/contributor), who changes the libraries and the specification in this repository. An application developer only calls a library; the libraries do not know who calls them and check nothing about the caller."
+      ]
+    },
+    {
+      "id": "contributor",
+      "name": "Contributor",
+      "description": "Person in a role.",
+      "sources": [
+        {
+          "path": "AGENTS.md",
+          "symbol": "AGENTS.md"
+        },
+        {
+          "path": "README.md",
+          "symbol": "Contributing"
+        },
+        {
+          "path": "implementations/README.md",
+          "symbol": "README.md"
+        },
+        {
+          "path": "tools/validate.py",
+          "symbol": "main"
+        },
+        {
+          "path": "tools/side_by_side.py",
+          "symbol": "main"
+        },
+        {
+          "path": ".github/workflows/validate.yml",
+          "symbol": "on"
+        }
+      ],
+      "actorKind": "person",
+      "goals": [
+        "To know a change to the specification material is consistent before pushing it: [Check the specification material](tools#use-case), `check-the-specification-material`.",
+        "To keep the side-by-side page showing the code the example tests run: [Update the side-by-side page](tools#use-case), `update-the-side-by-side-page`.",
+        "To see on the commit or pull request whether a pushed change passes CI: [Have a pushed change checked](../.github/workflows/.dev/use-case.json), `check-a-change`.",
+        "To change a language library without breaking its obligations: the [obligations every library meets](implementations#requirements) and each library's setup runbook, `implementations/<language>/.dev/runbooks.json`."
+      ],
+      "details": "Evidence: `AGENTS.md` (opening line: the directives apply \"to every agent (and every human) that writes or changes code in this repository\"; section 3, Running the tests), `README.md` (`Contributing`), `implementations/README.md` (the conventions and obligations every library must follow), `tools/validate.py` (`main`), `tools/side_by_side.py` (`main`), `.github/workflows/validate.yml` (`on`: every push and pull request)",
+      "reach": [
+        "A checkout of the repository: the scripts in `tools/` (with `jsonschema` from `tools/requirements.txt`), each library's own test command (`AGENTS.md` section 3), and pushes and pull requests to GitHub, where the Validate specification workflow runs."
+      ],
+      "notToBeConfusedWith": [
+        "The [Application developer](.#actor/application-developer), who calls a UTV library from their own code and needs nothing from this repository but the library. `AGENTS.md` makes no distinction between a person and a coding agent: both follow the same directives, run the same checks and open the same pull requests, so the repository has one actor for both."
+      ]
+    }
+  ],
+  "relatedViews": [
+    {
+      "ref": "implementations/csharp/src/Utv#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "implementations/java/src/main/java/net/icelander/utv#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "implementations/python/src/utv#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "implementations/rust/src/typed#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "implementations/rust/src#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "implementations/rust/src/interop#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "implementations/typescript/src#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "tools#use-case",
+      "relationship": "Serves this actor."
+    },
+    {
+      "ref": "implementations#requirements",
+      "relationship": "Serves this actor."
+    }
+  ]
+}

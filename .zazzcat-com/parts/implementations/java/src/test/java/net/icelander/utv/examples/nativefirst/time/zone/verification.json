@@ -1,0 +1,40 @@
+{
+  "kind": "verification",
+  "title": "Native-first examples: java.time.zone verification",
+  "entities": [
+    {
+      "id": "zonerules",
+      "title": "ZoneRules",
+      "summary": "java.time.zone.ZoneRules, compared with ZonedIntent.resolve.",
+      "subject": [
+        {
+          "ref": "implementations/java/src/main/java/net/icelander/utv#feature/dst-gap-and-overlap"
+        }
+      ],
+      "criteria": [
+        "getValidOffsets returns no offsets in the New York gap, as resolve reports none (gap).",
+        "getValidOffsets returns both offsets in the New York overlap, as resolve reports multiple (ambiguous)."
+      ],
+      "checks": [
+        {
+          "type": "automated",
+          "path": "implementations/java/src/test/java/net/icelander/utv/examples/nativefirst/time/zone/ZoneRulesTest.java",
+          "symbol": "ZoneRulesTest",
+          "command": "mvn -q test"
+        }
+      ],
+      "relationships": [
+        {
+          "ref": "docs#requirements/example-scenario-catalog",
+          "relation": "verifies"
+        },
+        {
+          "ref": "implementations/java/src/main/java/net/icelander/utv#feature/dst-gap-and-overlap",
+          "relation": "verifies"
+        }
+      ],
+      "details": "ZoneRules comes from the JDK's tz database, which must know New York's 2026 rules.",
+      "evidenceStatus": "source-verified"
+    }
+  ]
+}

@@ -2,10 +2,10 @@
 
 This is the C# shape of the question catalog in [`docs/operations.md`](../../../docs/operations.md): a design sketch
 written after library 0.1.0, not the library's API. Its twelve design decisions, each with what library 0.3 realizes,
-are in [`.dev/decisions.json`](../.dev/decisions.json) (`engine-1-values-are-data` … `engine-12-bcl-interop`); the
-milestones M2–M10 are in [`.dev/roadmap.json`](../.dev/roadmap.json); the planned evolution of the 0.1.0 types, the
-analyzer `UTV001` and `Format` (I3) are in [`.dev/backlog.json`](../.dev/backlog.json) and, where they wait on the owner,
-in the open records of `.dev/decisions.json`. The API library 0.3 does have is in [`../README.md`](../README.md).
+are in [`.zazzcat-com/parts/implementations/csharp/docs/decisions.json`](../../../.zazzcat-com/parts/implementations/csharp/decisions.json) (`engine-1-values-are-data` … `engine-12-bcl-interop`); the
+milestones M2–M10 are in [`.zazzcat-com/parts/implementations/csharp/docs/roadmap.json`](../../../.zazzcat-com/parts/implementations/csharp/roadmap.json); the planned evolution of the 0.1.0 types, the
+analyzer `UTV001` and `Format` (I3) are in [`.zazzcat-com/parts/implementations/csharp/docs/backlog.json`](../../../.zazzcat-com/parts/implementations/csharp/backlog.json) and, where they wait on the owner,
+in the open records of `.zazzcat-com/parts/implementations/csharp/docs/decisions.json`. The API library 0.3 does have is in [`../README.md`](../README.md).
 
 ## Using it
 
