@@ -16,7 +16,7 @@
         "For the native-first zone examples, the host's tz database must know New York's and Paris's 2026–2027 rules"
       ],
       "verify": "dotnet test reports no failed tests.",
-      "details": "The tests read schema/ and conformance/ from the repository root, so run them in a full checkout. After changing a UTV-first test inside task markers, regenerate docs/side-by-side.md (tests/Utv.Examples.Tests/UtvFirst/.dev/runbooks.json).",
+      "details": "The tests read schema/ and conformance/ from the repository root, so run them in a full checkout. After changing a UTV-first test inside task markers, regenerate docs/side-by-side.md ([the runbook](implementations/csharp/tests/Utv.Examples.Tests/UtvFirst#runbooks/regenerate-side-by-side)). No CI step runs these tests: CI (the zizd step in .zazzle/zizd/validate/) runs only tools/validate.py and tools/side_by_side.py --check.",
       "evidenceStatus": "documented",
       "sources": [
         {

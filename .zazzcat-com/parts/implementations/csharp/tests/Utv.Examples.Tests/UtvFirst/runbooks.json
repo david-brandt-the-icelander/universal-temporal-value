@@ -13,7 +13,7 @@
         "Check: python3 tools/side_by_side.py --check",
         "Commit docs/side-by-side.md with the test change"
       ],
-      "verify": "python3 tools/side_by_side.py --check passes; CI fails when the page is out of date.",
+      "verify": "python3 tools/side_by_side.py --check passes; the CI step in .zazzle/zizd/validate/ runs the same check and fails when the page is out of date.",
       "evidenceStatus": "documented",
       "sources": [
         {
@@ -21,7 +21,7 @@
           "symbol": "2. Examples are unit tests"
         },
         {
-          "path": ".github/workflows/validate.yml",
+          "path": ".zazzle/zizd/validate/run.sh",
           "symbol": "side_by_side.py"
         }
       ],

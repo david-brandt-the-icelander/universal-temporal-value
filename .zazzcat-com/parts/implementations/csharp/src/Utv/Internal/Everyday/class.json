@@ -165,7 +165,8 @@
       "sources": [
         "implementations/csharp/src/Utv/UtvResult.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "utv.UtvValidator",
@@ -174,7 +175,8 @@
       "sources": [
         "implementations/csharp/src/Utv/UtvValidator.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "utv.GregorianCivil",
@@ -183,7 +185,8 @@
       "sources": [
         "implementations/csharp/src/Utv/GregorianCivil.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "bcl.Exception",

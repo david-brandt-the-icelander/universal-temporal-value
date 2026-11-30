@@ -644,7 +644,8 @@
       "sources": [
         "implementations/csharp/src/Utv/Policies.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "utv.ZoneRules",
@@ -653,7 +654,8 @@
       "sources": [
         "implementations/csharp/src/Utv/ZoneRules.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "utv.UtvResult",
@@ -662,7 +664,8 @@
       "sources": [
         "implementations/csharp/src/Utv/UtvResult.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "utv.Diagnostic",
@@ -671,7 +674,8 @@
       "sources": [
         "implementations/csharp/src/Utv/Diagnostic.cs"
       ],
-      "members": []
+      "members": [],
+      "external": true
     },
     {
       "id": "bcl.IComparable`1",

@@ -39,9 +39,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks a-date, feb-30, weekday-week, add-days, month-end, days-between, compare-dates."
+          "description": "Supplies the side-by-side tasks a-date, feb-30, weekday-week, add-days, month-end, days-between and compare-dates (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv/Typed#feature/valid-by-construction",
@@ -51,15 +51,6 @@
           "ref": "implementations/csharp/src/Utv#feature/month-end-returns-none",
           "relation": "verifies"
         }
-      ],
-      "x-icelander-tasks": [
-        "a-date",
-        "feb-30",
-        "weekday-week",
-        "add-days",
-        "month-end",
-        "days-between",
-        "compare-dates"
       ]
     },
     {
@@ -94,18 +85,14 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks datetime-plus-hours, now."
+          "description": "Supplies the side-by-side tasks datetime-plus-hours and now (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv#feature/native-intent-required",
           "relation": "verifies"
         }
-      ],
-      "x-icelander-tasks": [
-        "datetime-plus-hours",
-        "now"
       ]
     },
     {
@@ -136,17 +123,14 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks time-of-day."
+          "description": "Supplies the side-by-side task time-of-day (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv/Typed#feature/representation-equality",
           "relation": "verifies"
         }
-      ],
-      "x-icelander-tasks": [
-        "time-of-day"
       ]
     },
     {
@@ -243,17 +227,14 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks round-trip."
+          "description": "Supplies the side-by-side task round-trip (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv#feature/native-intent-required",
           "relation": "verifies"
         }
-      ],
-      "x-icelander-tasks": [
-        "round-trip"
       ]
     },
     {
@@ -326,9 +307,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks now, timestamps, day-vs-24h, meeting-in-paris."
+          "description": "Supplies the side-by-side tasks now, timestamps, day-vs-24h and meeting-in-paris (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv#feature/exact-rationals",
@@ -344,12 +325,6 @@
           "path": "implementations/csharp/tests/Utv.Examples.Tests/Fixtures.cs",
           "symbol": "Fixtures.DemoZoneRules"
         }
-      ],
-      "x-icelander-tasks": [
-        "now",
-        "timestamps",
-        "day-vs-24h",
-        "meeting-in-paris"
       ]
     },
     {
@@ -383,17 +358,14 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks ranges."
+          "description": "Supplies the side-by-side task ranges (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv#feature/three-valued-ranges",
           "relation": "verifies"
         }
-      ],
-      "x-icelander-tasks": [
-        "ranges"
       ]
     },
     {
@@ -458,9 +430,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks compare-dates."
+          "description": "Supplies the side-by-side task compare-dates (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv/Typed#feature/zoned-order-needs-a-context",
@@ -472,9 +444,6 @@
           "path": "implementations/csharp/tests/Utv.Examples.Tests/Fixtures.cs",
           "symbol": "Fixtures.DemoZoneRules"
         }
-      ],
-      "x-icelander-tasks": [
-        "compare-dates"
       ]
     },
     {
@@ -506,17 +475,14 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks parse-offsets."
+          "description": "Supplies the side-by-side task parse-offsets (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv#feature/lossless-text-form",
           "relation": "verifies"
         }
-      ],
-      "x-icelander-tasks": [
-        "parse-offsets"
       ]
     },
     {
@@ -584,9 +550,9 @@
           "relation": "verifies"
         },
         {
+          "relation": "implements",
           "ref": "docs#requirements/side-by-side-task-markers",
-          "relation": "verifies",
-          "description": "Marks tasks meeting-in-paris, dst-gap, dst-overlap, day-vs-24h."
+          "description": "Supplies the side-by-side tasks meeting-in-paris, dst-gap, dst-overlap and day-vs-24h (BEGIN/END markers in this class)."
         },
         {
           "ref": "implementations/csharp/src/Utv#feature/dst-gap-and-overlap",
@@ -598,12 +564,6 @@
           "path": "implementations/csharp/tests/Utv.Examples.Tests/Fixtures.cs",
           "symbol": "Fixtures.DemoZoneRules"
         }
-      ],
-      "x-icelander-tasks": [
-        "meeting-in-paris",
-        "dst-gap",
-        "dst-overlap",
-        "day-vs-24h"
       ]
     }
   ]

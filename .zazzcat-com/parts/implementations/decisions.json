@@ -115,6 +115,45 @@
           "relation": "affects"
         }
       ]
+    },
+    {
+      "id": "library-tests-in-ci",
+      "title": "Should CI run the five libraries' test suites?",
+      "summary": "The zizd pipeline runs only the specification-material checks; no library's tests, and so none of the shared fixtures, run in CI.",
+      "status": "open",
+      "waitingOn": "Owner",
+      "context": "The only CI is the zizd pipeline's validate step, which runs tools/validate.py and tools/side_by_side.py --check (.zazzle/zizd/validate/run.sh). .zazzle/zizd/README.md says the libraries' test suites (dotnet test, mvn -q test, the Python unittest run, npm test, cargo test) and the zspace checker are not in CI today, and that each would be a step of its own when wanted. The obligation that every library passes every everyday and text-form fixture (docs#requirements/library-test-obligations) is therefore checked only when a contributor runs the tests by hand.",
+      "options": [
+        {
+          "title": "Add a step per library",
+          "consequences": "Five more step containers (.NET 8, Java 21 with Maven, Python 3.10+, Node.js, Rust), and a pushed change that breaks a fixture fails CI."
+        },
+        {
+          "title": "Keep CI to the specification material",
+          "consequences": "Library regressions are found only by a contributor running the tests locally (each library's setup runbook)."
+        }
+      ],
+      "blocks": [
+        {
+          "ref": ".#pipeline/default",
+          "description": "Which steps the pipeline has."
+        }
+      ],
+      "origin": {
+        "kind": "review",
+        "description": "Raised while reviewing the zspace against the code: every library's setup runbook now says no CI step runs its tests."
+      },
+      "evidenceStatus": "source-verified",
+      "sources": [
+        {
+          "path": ".zazzle/zizd/validate/run.sh",
+          "symbol": "run.sh"
+        },
+        {
+          "path": ".zazzle/zizd/README.md",
+          "symbol": "What is not here"
+        }
+      ]
     }
   ]
 }

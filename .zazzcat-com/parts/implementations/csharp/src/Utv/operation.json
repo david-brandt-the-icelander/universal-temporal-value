@@ -90,7 +90,8 @@
       "result": "A UTV JSON value. Build.Date(2026, 2, 30) is well-formed and names no real day.",
       "failures": [
         "ArgumentException from InZone and WithOffset for a value that is not civil, and from InZone for an empty zone id.",
-        "ArgumentException from Interval when neither bound holds a point, a point is neither civil nor an instant, or the two differ."
+        "ArgumentException from Interval when neither bound holds a point, a point is neither civil nor an instant, or the two differ.",
+        "ArgumentOutOfRangeException from PosixSeconds(numerator, denominator) for a zero denominator."
       ]
     },
     {
